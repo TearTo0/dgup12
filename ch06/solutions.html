@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="p12-sw" content="../sw.js"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>Physics 12 · Ch 6 · Cheatsheet & Worked Solutions</title><style>
+:root{--ink:#1f2430;--muted:#5d6675;--accent:#2557c7;--bg:#f6f5f2;--card:#fff;--line:#e3e1db}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{margin:0;font-size:26px}
+header.top a{font-size:14px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+p.intro{color:var(--muted);margin:4px 0 18px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 28px;font-size:14.5px}
+.toc ul{margin:6px 0 0;padding-left:18px;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;margin:2px 0}
+.toc li.t1{list-style:none;margin:8px 0 2px -18px;font-weight:600}
+h1{font-size:23px;margin:40px 0 6px;padding-top:6px;border-top:2px solid var(--ink)}
+p.lead{color:var(--muted);margin-top:4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 24px 16px;margin:18px 0}
+h2{font-size:19px;margin:18px 0 8px}
+h2.pg{font-size:16px;margin:30px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+h3{font-size:16px;margin:18px 0 6px}
+h4{font-size:15px;margin:0 0 6px}
+.ref{font-size:12px;font-weight:500;color:var(--muted);background:#f0efe9;border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f3ef}
+.eq{text-align:center;margin:10px 0;overflow-x:auto}
+math{font-size:1.08em}
+math.il{vertical-align:middle;margin:0 2px}
+.tip,.warn,.ex{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.tip{background:#eef5ff;border-left:4px solid #5b8def}
+.warn{background:#fff4ec;border-left:4px solid #e48a3c}
+.ex{background:#f3f8f0;border-left:4px solid #6aa84f}
+.sol{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:10px 0}
+.sol:target,section:target{outline:3px solid #f1c94b;outline-offset:2px}
+.diagram{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:#f7f7f5;padding:8px;border-radius:6px}
+.back{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;border-radius:20px;padding:7px 14px;font-size:13px;opacity:.85}
+.back:hover{opacity:1;text-decoration:none}
+@media (max-width:640px){.toc ul{columns:1}}
+section.cs{padding:6px 20px 16px}
+.cs-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cs-print{font:13px -apple-system,system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 11px;cursor:pointer}
+.cs-print:hover{border-color:var(--accent);color:var(--accent)}
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.cs-box{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13.5px;line-height:1.45;background:#fcfcfa}
+.cs-box h3{margin:0 0 4px;font-size:14px;color:var(--accent)}
+.cs-box ul{margin:4px 0;padding-left:16px}.cs-box li{margin:2px 0}
+.cs-box .eq{margin:4px 0;overflow:visible}
+.cs-wide{grid-column:1/-1}
+.cs-t{margin:2px 0;font-size:13px}.cs-t td,.cs-t th{padding:3px 6px}
+.cs-n{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.cs-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cs-grid{grid-template-columns:1fr}}
+@media print{
+  body.print-cs .wrap>*:not(#cheatsheet){display:none!important}
+  body.print-cs section.cs{border:none;padding:0;margin:0;break-inside:auto}
+  body.print-cs .cs-head h2{margin:0 0 4px}
+  body.print-cs .cs-box{font-size:11px;padding:5px 8px;break-inside:avoid}
+  body.print-cs .cs-grid{gap:6px;grid-template-columns:repeat(3,1fr)}
+  body.print-cs .cs-wide{grid-column:1/-1}
+  .eq{overflow:visible}
+  .cs-print{display:none}
+  @page{margin:12mm}
+}
+
+@media print{.back,.toc{display:none}section,.sol{break-inside:avoid;border-color:#ccc}body{background:#fff}}
+
+html{scroll-padding-top:64px}
+nav.pages{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 0 16px;font-size:13.5px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+nav.pages a{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;color:var(--ink)}
+nav.pages a.home{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav.pages a:hover{text-decoration:none;border-color:var(--accent)}
+.practice{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;background:#f4f1ff;border:1px solid #e1dafc;border-radius:10px;padding:6px 10px;margin:4px 0 12px}
+.practice b{color:#5b3fc4;margin-right:2px}
+.practice a{background:#fff;border:1px solid #e1dafc;border-radius:14px;padding:1px 9px}
+.focus td:nth-child(3){white-space:nowrap}
+.bar{display:inline-block;height:9px;background:#7c4ddb;border-radius:5px;vertical-align:middle;margin-right:6px}
+@media (max-width:640px){.eq{font-size:.92em}.wrap{padding:12px 12px 80px}section{padding:4px 14px 12px}h1{font-size:21px}table{font-size:13.5px;display:block;overflow-x:auto}}
+@media print{nav.pages,.practice{display:none}}
+
+.def{background:#fffbe8;border:1px solid #f1dc8f;border-left:4px solid #e3b53a;border-radius:8px;padding:8px 14px;margin:6px 0 14px;font-size:15.5px}
+.def>b.lbl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9a7412;margin-bottom:2px}
+.def p{margin:4px 0}
+table.map td,table.map th{text-align:center;vertical-align:middle}
+table.map td{font-size:15px;background:#fcfcfa}
+.muted{color:var(--muted);font-weight:400;font-size:12.5px}
+.qidx{background:#f4f3ef;border-radius:10px;padding:10px 14px;font-size:14px;line-height:2.1;margin:10px 0 6px}
+.qidx a{display:inline-block;min-width:26px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 6px;margin:0 1px}
+.life{background:#eef8f6;border-left:4px solid #2a9d8f;border-radius:8px;padding:7px 12px;margin:8px 0 4px;font-size:14.5px}
+.life b{color:#1d7a6f}
+#connections h4{font-size:15.5px;margin:20px 0 6px;color:var(--accent)}
+nav.pages a.cur{border-color:var(--accent);color:var(--accent);font-weight:600}</style></head>
+<body><div class="wrap">
+<nav class="pages"><a class="home" href="index.html">← Chapter home</a><a href="guide.html" target="ch06-guide">A · Concepts</a><a href="background.html" target="ch06-background">B · Background</a><a class="cur" href="solutions.html" target="ch06-solutions">Cheatsheet & solutions</a><a href="check.html" target="_self">Concept check</a><a href="exam.html" target="_self">Exam practice</a></nav>
+<header class="top"><h1 style="border:none;margin:0;padding:0">Physics 12 · Ch 6 · Cheatsheet & Worked Solutions</h1></header>
+<p class="intro">The one-page printable cheatsheet, then a worked solution for every handout question. Try each question yourself first.</p>
+<nav class="toc"><b>Contents</b><ul><li class="t1"><a href="#cheatsheet">Cheatsheet (one page, printable)</a></li><li class="t1"><a href="#part-c">Part C · Worked solutions</a></li></ul></nav>
+
+<section id="cheatsheet" class="cs">
+<div class="cs-head"><h2>Cheatsheet · Ch 6 Electrostatics</h2><button type="button" class="cs-print" onclick="printCheat()">Print cheatsheet</button></div>
+<div class="cs-grid">
+
+<div class="cs-box"><h3>Constants</h3>
+<table class="cs-t">
+<tr><td><math displaystyle="true" class="il"><mi>k</mi></math></td><td><math displaystyle="true" class="il"><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></math> N·m²/C²</td></tr>
+<tr><td><math displaystyle="true" class="il"><mi>e</mi></math></td><td><math displaystyle="true" class="il"><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math> C</td></tr>
+<tr><td><math displaystyle="true" class="il"><msub><mi>m</mi><mi>e</mi></msub></math></td><td><math displaystyle="true" class="il"><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></math> kg</td></tr>
+<tr><td><math displaystyle="true" class="il"><msub><mi>m</mi><mi>p</mi></msub></math></td><td><math displaystyle="true" class="il"><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></math> kg</td></tr>
+<tr><td>1 C</td><td><math displaystyle="true" class="il"><mn>6.24</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>18</mn></mrow></msup><mspace width="0.2em"/><mi>e</mi></math></td></tr>
+<tr><td>μ, n, c, m</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td></tr>
+</table>
+<p class="cs-n">Convert μC → C and cm → m <b>before</b> using k.</p></div>
+
+<div class="cs-box"><h3>6.1 Charge</h3>
+<ul>
+<li>Only <b>electrons</b> move. Lost e⁻ → <b>+</b>; gained e⁻ → <b>−</b>.</li>
+<li>Opposites attract, likes repel; charged attracts <b>neutral</b> (polarization).</li>
+<li>Conductors: e⁻ loosely bound. Insulators: tightly bound.</li>
+<li>Charge is <b>conserved</b> and <b>quantized</b>: <math displaystyle="true" class="il"><mi>Q</mi><mo>=</mo><mi>N</mi><mi>e</mi></math>.</li>
+<li><b>Friction</b>: tighter-holding material → −. <b>Conduction</b>: same sign. <b>Induction</b> (ground, remove ground, then rod): opposite sign.</li>
+<li>Only <b>repulsion</b> proves an unknown sign.</li>
+</ul></div>
+
+<div class="cs-box"><h3>6.2 Coulomb’s law</h3>
+<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></div>
+<ul>
+<li>Use magnitudes; direction from attract/repel.</li>
+<li>Q×2 → 2F; both Q×2 → 4F; d×2 → F/4; d×3 → F/9; d×½ → 4F.</li>
+<li>Several charges: add forces as <b>vectors</b> (components, Pythagoras, <math displaystyle="true" class="il"><msup><mi>tan</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>).</li>
+<li>Orbit: <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>v</mi></mrow></mfrac></math>.</li>
+</ul></div>
+
+<div class="cs-box"><h3>6.3 Electric field</h3>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>q</mi></mrow></mfrac><mspace width="2em"/><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"/><mo>(</mo><mtext>point</mtext><mo>)</mo></math></div>
+<ul>
+<li>E points <b>away from +</b>, <b>toward −</b>. Force on a − charge is opposite E.</li>
+<li><math displaystyle="true" class="il"><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></math>, <math displaystyle="true" class="il"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math>.</li>
+<li>Midpoint: opposite charges → fields <b>add</b>; like charges → <b>subtract</b>.</li>
+<li><math displaystyle="true" class="il"><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mfrac><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow></mfrac><msup><mo>)</mo><mn>2</mn></msup></math></li>
+<li>Field lines: + → −, never cross, denser = stronger.</li>
+</ul></div>
+
+<div class="cs-box"><h3>6.4 Energy &amp; potential</h3>
+<div class="eq"><math display="block"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac><mspace width="2em"/><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></div>
+<ul>
+<li><b>Scalars</b>: keep signs, just add (no angles). Distance is <b>d</b>, not d².</li>
+<li><math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>&lt;</mo><mn>0</mn></math>: bound (opposites). <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>&gt;</mo><mn>0</mn></math>: like charges.</li>
+<li><math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mfrac><mrow><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>q</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>q</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math>.</li>
+<li>Several charges: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> = sum over every <b>pair</b>; V = sum of <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math>.</li>
+<li>Zero of <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> and V is at <b>infinity</b>.</li>
+</ul></div>
+
+<div class="cs-box"><h3>6.5 Parallel plates</h3>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mspace width="2em"/><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>E</mi><mi>d</mi></math></div>
+<ul>
+<li>Uniform E, from + plate to − plate. <b><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math> does not apply.</b></li>
+<li>1 V/m = 1 N/C.</li>
+<li>Accelerated from rest: <math displaystyle="true" class="il"><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math> → <math displaystyle="true" class="il"><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>q</mi><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></math>.</li>
+<li>Move ⟂ plates: <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>q</mi><mi>E</mi><mi>d</mi><mo>&#x27;</mo></math>. Move ∥ plates: <b>W = 0</b>.</li>
+<li>Balanced drop: <math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>.</li>
+</ul></div>
+
+<div class="cs-box cs-wide"><h3>Which formula?</h3>
+<table class="cs-t cs-which">
+<tr><th>Asked for</th><th>Point charges</th><th>Parallel plates</th><th>Type</th></tr>
+<tr><td>Force</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>q</mi><mi>E</mi></math></td><td>vector</td></tr>
+<tr><td>Field</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td>vector</td></tr>
+<tr><td>Potential energy / work</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>q</mi><mo>Δ</mo><mi>V</mi></math>, <math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mi>d</mi></math></td><td>scalar</td></tr>
+<tr><td>Potential (voltage)</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>E</mi><mi>d</mi></math></td><td>scalar</td></tr>
+<tr><td>Speed / acceleration</td><td colspan="2"><math displaystyle="true" class="il"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math>; <math displaystyle="true" class="il"><mspace width="0.25em"/><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math></td><td>—</td></tr>
+</table>
+<p class="cs-n">Pattern: “per charge” drops one Q (F → E, <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> → V). Force/field use d², energy/potential use d.</p></div>
+
+</div></section>
+
+<h1 id="part-c">Part C · Worked solutions</h1>
+<p class="lead">Try the question first. Each solution names the idea it uses, so if a step is unclear, follow the link back to Part A (concepts) or Part B (background). Constants: <math displaystyle="true" class="il"><mi>k</mi><mo>=</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></math>, <math displaystyle="true" class="il"><mi>e</mi><mo>=</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math> C, <math displaystyle="true" class="il"><msub><mi>m</mi><mi>e</mi></msub><mo>=</mo><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></math> kg, <math displaystyle="true" class="il"><msub><mi>m</mi><mi>p</mi></msub><mo>=</mo><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></math> kg.</p>
+
+<h2 class="pg">6.1 · Page 3–4: Q = Ne</h2>
+<div class="sol" id="s-a1"><h4>p.3 Ex. 1: electrons removed for +7.5×10⁻¹¹ C</h4>
+<div class="eq"><math display="block"><mi>N</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mi>e</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>7.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow><mrow><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>8</mn></mrow></msup><mtext> electrons</mtext></math></div>
+<p>Positive charge means electrons were <i>removed</i>. Idea: <a href="guide.html#conservation" target="ch06-guide">A3</a>.</p></div>
+<div class="sol" id="s-a2"><h4>p.3 Ex. 2a: excess of 6.25×10¹⁹ electrons</h4>
+<div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mi>N</mi><mi>e</mi><mo>=</mo><mo>(</mo><mn>6.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>10.0</mn><mspace width="0.2em"/><mtext>C</mtext><mspace width="0.25em"/><mo>⇒</mo><mspace width="0.25em"/><mi>Q</mi><mo>=</mo><mo>−</mo><mn>10.0</mn><mspace width="0.2em"/><mtext>C</mtext></math></div>
+<p>Excess electrons → negative. (6.25×10¹⁸ e is 1 C, so 10× that is 10 C.)</p></div>
+<div class="sol" id="s-a3"><h4>p.3 Ex. 2b: deficiency of 1.0×10⁸ electrons</h4>
+<div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>8</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>=</mo><mo>+</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext></math></div>
+<p>Missing electrons → positive.</p></div>
+<div class="sol" id="s-a4"><h4>p.4 Q1: why we never talk about proton motion</h4>
+<p>Protons are locked in the nucleus by the strong nuclear force, and in a solid the nuclei stay fixed in place. Protons are also ~1836 times heavier than electrons. Rubbing or touching can only move the loosely held outer electrons, so every change of charge is described by electrons moving. A positive object has <i>lost electrons</i>, not gained protons. See <a href="background.html#atoms" target="ch06-background">B1</a>.</p></div>
+<div class="sol" id="s-a5"><h4>p.4 Q4: 500 excess electrons</h4>
+<div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mo>−</mo><mo>(</mo><mn>500</mn><mo>)</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>=</mo><mo>−</mo><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>17</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext></math></div></div>
+<div class="sol" id="s-a6"><h4>p.4 Q5: excess electrons for −1.2 C</h4>
+<div class="eq"><math display="block"><mi>N</mi><mo>=</mo><mfrac><mrow><mn>1.2</mn></mrow><mrow><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>7.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>18</mn></mrow></msup><mtext> electrons</mtext></math></div></div>
+<div class="sol" id="s-a7"><h4>p.4 Q6: 2.0×10⁶ electrons and 1.8×10⁶ protons</h4>
+<p>Excess electrons <math displaystyle="true" class="il"><mi>N</mi><mo>=</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup><mo>−</mo><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup><mo>=</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup></math>.</p>
+<div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mo>−</mo><mo>(</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>=</mo><mo>−</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>14</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext></math></div></div>
+<div class="sol" id="s-a8"><h4>p.4 Q7A: net charge on one gold atom</h4>
+<p>79 protons (+79e) and 79 electrons (−79e) cancel: <b>0 C</b>. A neutral atom has equal numbers.</p></div>
+<div class="sol" id="s-a9"><h4>p.4 Q7B: charge of the 79 protons</h4>
+<div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mn>79</mn><mi>e</mi><mo>=</mo><mn>79</mn><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>=</mo><mo>+</mo><mn>1.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>17</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext></math></div></div>
+
+<h2 class="pg">6.1 · Page 7: concepts</h2>
+<div class="sol" id="s-a10"><h4>Q1: electron vs proton</h4>
+<p><b>Same:</b> both carry exactly the elementary charge size, <math displaystyle="true" class="il"><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math> C; both are parts of atoms; both obey Coulomb’s law.<br><b>Different:</b> sign (proton +, electron −); mass (proton <math displaystyle="true" class="il"><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></math> kg is ~1836× the electron’s <math displaystyle="true" class="il"><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></math> kg); location (protons in the nucleus, electrons around it); mobility (only electrons move in charging). See <a href="background.html#atoms" target="ch06-background">B1</a>.</p></div>
+<div class="sol" id="s-a11"><h4>Q2: positive vs negative object</h4>
+<p>A positively charged object has <b>fewer electrons than protons</b> (it lost electrons). A negatively charged object has <b>more electrons than protons</b> (it gained electrons). Protons did not move in either case. See <a href="guide.html#charge" target="ch06-guide">A1</a>.</p></div>
+<div class="sol" id="s-a12"><h4>Q3: making an object negative with a negative vinyl strip</h4>
+<p>Use <b>conduction</b>: touch the negative strip to the neutral (conducting) object. Some of the strip’s excess electrons flow onto the object, which shares the charge and becomes <b>negative</b>.</p>
+<p class="diagram">Before: [vinyl − − −] &nbsp; ( neutral ) &nbsp;→&nbsp; Touch: [vinyl − −]( − ) &nbsp;→&nbsp; Separate: ( − ) object now negative</p>
+<p>See <a href="guide.html#conduction" target="ch06-guide">A4 Conduction</a>.</p></div>
+<div class="sol" id="s-a13"><h4>Q4: making an object positive with a negative vinyl strip</h4>
+<p>Use <b>induction</b>:</p>
+<ol><li>Bring the negative strip <b>near</b> (not touching) the neutral conductor. Its electrons are repelled to the far side.</li>
+<li>Ground the far side (touch it with a finger). The repelled electrons flow away into the ground.</li>
+<li>Remove the finger (ground) <b>while the strip is still near</b>.</li>
+<li>Remove the strip. The object is left short of electrons → <b>positive</b>, spread evenly over its surface.</li></ol>
+<p>See <a href="guide.html#induction" target="ch06-guide">A4 Induction</a>.</p></div>
+<div class="sol" id="s-a14"><h4>Q5: static on clothes from the dryer</h4>
+<p>Different fabrics rub against each other as they tumble. By <b>friction</b>, electrons transfer from fabrics that hold them loosely to those that hold them tightly (electrostatic series), so some clothes become + and others −, and they cling (opposites attract). The hot, dry air inside the dryer is a poor conductor, so the charge cannot leak away. (Dryer sheets coat fibres to reduce the rubbing and help charge escape.) See <a href="guide.html#friction" target="ch06-guide">A4 Friction</a>.</p></div>
+<div class="sol" id="s-a15"><h4>Q6: plastic spheres jump to the rod, then fly off</h4>
+<p>The neutral spheres are <b>polarized</b> by the rod, so they are attracted (<a href="guide.html#polarization" target="ch06-guide">A1</a>). When a sphere touches the rod, it picks up some of the rod’s charge by <b>conduction</b>, so now it has the <b>same</b> sign as the rod, and like charges <b>repel</b>: the sphere flies off.</p></div>
+<div class="sol" id="s-a16"><h4>Q7: silk rubbed with glass; with plastic wrap</h4>
+<p>In the series, silk holds electrons more tightly than glass → silk gains electrons → <b>silk negative</b> with glass.<br>Plastic wrap holds electrons more tightly than silk → silk loses electrons → <b>silk positive</b> with plastic wrap. See <a href="guide.html#series" target="ch06-guide">electrostatic series</a>.</p></div>
+<div class="sol" id="s-a17"><h4>Q8: deciding the sign of the charge on your comb</h4>
+<ol><li>Make an object with a charge you <b>know</b> from the series, e.g. rub a vinyl strip with wool → vinyl is negative.</li>
+<li>Charge an electroscope (or hang a pith ball) with the vinyl strip, so it is known to be negative.</li>
+<li>Bring the comb near. If the leaves spread <b>further</b> (or the ball is <b>repelled</b>), the comb is <b>negative</b>. If the leaves fall, the comb is positive.</li></ol>
+<p>Rely on <b>repulsion</b>: attraction alone cannot tell, because neutral objects are attracted too. To be certain, repeat with a known positive (glass rubbed with silk) and confirm the opposite behaviour. See <a href="guide.html#electroscope" target="ch06-guide">electroscope</a>.</p></div>
+
+<h2 class="pg">6.2 · Coulomb’s law</h2>
+<div class="sol" id="s-a18"><h4>p.8 Ex. 1: hydrogen atom force</h4>
+<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mo>(</mo><mn>5.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>8.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup><mspace width="0.2em"/><mtext>N</mtext><mspace width="0.25em"/><mo>(</mo><mtext>attractive</mtext><mo>)</mo></math></div>
+<p>Tiny in everyday terms, but enormous for a particle of mass 10⁻³⁰ kg. See <a href="guide.html#coulomb" target="ch06-guide">A5</a>.</p></div>
+<div class="sol" id="s-a19"><h4>p.9 Ex. 2: net force on q<sub>C</sub> (equilateral triangle, side 0.40 m)</h4>
+<p>Set axes: q<sub>B</sub> at the origin, q<sub>C</sub> at (0.40, 0), q<sub>A</sub> at the top.</p>
+<p><b>From q<sub>B</sub> (−6.0 nC):</b> opposite signs → attraction, toward B (pointing −x):</p>
+<div class="eq"><math display="block"><msub><mi>F</mi><mrow><mi>B</mi><mi>C</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>10.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>0.40</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>3.38</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mspace width="0.2em"/><mtext>N</mtext></math></div>
+<p><b>From q<sub>A</sub> (+4.0 nC):</b> like signs → repulsion, along the line A→C, i.e. down and to the right at 60° below +x:</p>
+<div class="eq"><math display="block"><msub><mi>F</mi><mrow><mi>A</mi><mi>C</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>10.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>0.40</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>2.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mspace width="0.2em"/><mtext>N</mtext></math></div>
+<p>Components: <math displaystyle="true" class="il"><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mn>2.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mi>cos</mi><msup><mn>60</mn><mo>°</mo></msup><mo>−</mo><mn>3.38</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>=</mo><mo>−</mo><mn>2.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math> N; <math displaystyle="true" class="il"><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mo>−</mo><mn>2.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mi>sin</mi><msup><mn>60</mn><mo>°</mo></msup><mo>=</mo><mo>−</mo><mn>1.95</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math> N.</p>
+<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><msqrt><mrow><mo>(</mo><mn>2.25</mn><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mn>1.95</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></msqrt><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>=</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mspace width="0.2em"/><mtext>N</mtext><mspace width="2em"/><mi>θ</mi><mo>=</mo><msup><mi>tan</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mfrac><mrow><mn>1.95</mn></mrow><mrow><mn>2.25</mn></mrow></mfrac><mo>=</mo><msup><mn>41</mn><mo>°</mo></msup></math></div>
+<p><b>Answer: 3.0×10⁻⁶ N, directed 41° below the horizontal, toward the left (toward the q<sub>B</sub> side).</b> Method: <a href="background.html#vectors" target="ch06-background">B4</a>, <a href="guide.html#superposition" target="ch06-guide">A5</a>.</p></div>
+<div class="sol" id="s-a20"><h4>p.10 Q2: +1.00 μC and −1.00 μC, 1.00 m apart</h4>
+<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.00</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mo>(</mo><mn>1.00</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width="0.2em"/><mtext>N, attractive</mtext></math></div></div>
+<div class="sol" id="s-a21"><h4>p.10 Q3: two +6.0 μC charges, 1.0 μm apart</h4>
+<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>11</mn></mrow></msup><mspace width="0.2em"/><mtext>N (repulsive)</mtext></math></div>
+<p>Watch the units: 1.0 <b>μm</b> = 1.0×10⁻⁶ m. The huge answer shows why large charges can never be squeezed that close together.</p></div>
+<div class="sol" id="s-a22"><h4>p.11 Q4: equal charges, 0.50 m apart, F = 5.0 N</h4>
+<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msup><mi>q</mi><mn>2</mn></msup></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mo>⇒</mo><mi>q</mi><mo>=</mo><mi>d</mi><msqrt><mrow><mfrac><mrow><mi>F</mi></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>0.50</mn><msqrt><mrow><mfrac><mrow><mn>5.0</mn></mrow><mrow><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext></math></div>
+<p>(12 μC on each; both + or both −, since they repel.) Algebra: <a href="background.html#algebra" target="ch06-background">B3</a>.</p></div>
+<div class="sol" id="s-a23"><h4>p.11 Q5: force on q<sub>B</sub>, charges in a line</h4>
+<p>q<sub>A</sub> = +8.0 μC is 0.300 m to the left; q<sub>C</sub> = +12.0 μC is 0.600 m to the right. q<sub>B</sub> is negative, so both forces are attractions.</p>
+<div class="eq"><math display="block"><msub><mi>F</mi><mrow><mi>A</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>0.300</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>4.8</mn><mspace width="0.2em"/><mtext>N (left)</mtext></math></div>
+<div class="eq"><math display="block"><msub><mi>F</mi><mrow><mi>C</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>12.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>0.600</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1.8</mn><mspace width="0.2em"/><mtext>N (right)</mtext></math></div>
+<p><b>Net: 4.8 − 1.8 = 3.0 N to the left (toward q<sub>A</sub>).</b></p></div>
+<div class="sol" id="s-a24"><h4>p.12 Q6: force on q<sub>B</sub>, charges at right angles</h4>
+<p>Same sizes as Q5: 4.8 N toward q<sub>A</sub> (straight down) and 1.8 N toward q<sub>C</sub> (to the right). They are perpendicular, so:</p>
+<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><msqrt><mrow><msup><mn>4.8</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1.8</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>5.1</mn><mspace width="0.2em"/><mtext>N</mtext><mspace width="2em"/><mi>θ</mi><mo>=</mo><msup><mi>tan</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mfrac><mrow><mn>4.8</mn></mrow><mrow><mn>1.8</mn></mrow></mfrac><mo>=</mo><msup><mn>69</mn><mo>°</mo></msup></math></div>
+<p><b>Answer: 5.1 N at 69° below the horizontal, to the right</b> (between “toward q<sub>C</sub>” and “toward q<sub>A</sub>”).</p></div>
+<div class="sol" id="s-a25"><h4>p.13 Q7a: speed of the orbiting electron</h4>
+<p>The electric attraction is the centripetal force (<a href="background.html#circular" target="ch06-background">B6</a>):</p>
+<div class="eq"><math display="block"><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mi>e</mi></msub><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mo>⇒</mo><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><msub><mi>m</mi><mi>e</mi></msub><mi>r</mi></mrow></mfrac></mrow></msqrt><mo>=</mo><msqrt><mrow><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>9.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup><mo>)</mo></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>2.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup><mspace width="0.2em"/><mtext>m/s</mtext></math></div></div>
+<div class="sol" id="s-a26"><h4>p.13 Q7b: orbital period</h4>
+<div class="eq"><math display="block"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>v</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>(</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>2.75</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>16</mn></mrow></msup><mspace width="0.2em"/><mtext>s</mtext></math></div></div>
+<div class="sol" id="s-a27"><h4>p.13 Q8: orbit radius doubled</h4>
+<p>From <math displaystyle="true" class="il"><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><mi>m</mi><mi>r</mi></mrow></mfrac></mrow></msqrt></math>, <math displaystyle="true" class="il"><mi>v</mi><mo>∝</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mi>r</mi></msqrt></mrow></mfrac></math>. Doubling r: <math displaystyle="true" class="il"><msub><mi>v</mi><mrow><mi>n</mi><mi>e</mi><mi>w</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>v</mi></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>≈</mo><mn>0.71</mn><mi>v</mi></math>. See <a href="background.html#algebra" target="ch06-background">scaling</a>.</p></div>
+
+<h2 class="pg">6.3 · Electric fields</h2>
+<div class="sol" id="s-a28"><h4>p.17 Ex. 1: 6.4×10⁻³ N downward on 3.2 μC</h4>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>q</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><mrow><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup><mspace width="0.2em"/><mtext>N/C, downward</mtext></math></div>
+<p>The charge is positive, so E points the same way as the force. See <a href="guide.html#field" target="ch06-guide">A6</a>.</p></div>
+<div class="sol" id="s-a29"><h4>p.17 Ex. 2: uranium nucleus (92 protons)</h4>
+<div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mn>92</mn><mi>e</mi><mo>=</mo><mn>1.47</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>17</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext><mspace width="2em"/><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.47</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>17</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>15</mn></mrow></msup><mspace width="0.2em"/><mtext>N/C</mtext></math></div>
+<p>Direction: <b>radially outward, away from the nucleus</b> (it is positive). See <a href="guide.html#point-field" target="ch06-guide">point-charge field</a>.</p></div>
+<div class="sol" id="s-a30"><h4>p.18 Ex. 3: alpha particle in 125 N/C</h4>
+<div class="eq"><math display="block"><mi>q</mi><mo>=</mo><mn>2</mn><mi>e</mi><mo>=</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext><mspace width="2em"/><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>125</mn><mo>)</mo></mrow><mrow><mn>6.64</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mspace width="0.2em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math></div>
+<p>Neutrons add mass but no charge. See <a href="guide.html#field-motion" target="ch06-guide">charge in a field</a>.</p></div>
+<div class="sol" id="s-a31"><h4>p.19 Ex. 4: charge on the second object</h4>
+<p>Midpoint distance: 0.225 m from each. Field from +5.00 μC there:</p>
+<div class="eq"><math display="block"><msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>5.00</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>0.225</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>8.89</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>N/C</mtext></math></div>
+<p>Opposite charges → at the midpoint both fields point toward the negative charge and <b>add</b>: <math displaystyle="true" class="il"><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>2.00</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup><mo>−</mo><mn>8.89</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>=</mo><mn>1.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup></math> N/C.</p>
+<div class="eq"><math display="block"><msub><mi>Q</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>E</mi><mn>2</mn></msub><msup><mi>d</mi><mn>2</mn></msup></mrow><mrow><mi>k</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>0.225</mn><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>6.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mspace width="0.25em"/><mo>⇒</mo><mspace width="0.25em"/><msub><mi>Q</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>6.25</mn><mspace width="0.2em"/><mi>μ</mi><mtext>C</mtext></math></div>
+<p>See <a href="guide.html#field-superposition" target="ch06-guide">midpoint fields</a>.</p></div>
+<div class="sol" id="s-a32"><h4>p.20 Q1: 0.750 m from 8.00 μC</h4>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>8.00</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>0.750</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1.28</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>N/C</mtext></math></div></div>
+<div class="sol" id="s-a33"><h4>p.20 Q2: distance for E = 2.75×10⁵ N/C from 4.60×10⁻⁶ C</h4>
+<div class="eq"><math display="block"><mi>d</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>E</mi></mrow></mfrac></mrow></msqrt><mo>=</mo><msqrt><mrow><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>4.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>2.75</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>0.388</mn><mspace width="0.2em"/><mtext>m</mtext></math></div></div>
+<div class="sol" id="s-a34"><h4>p.20 Q3: alpha particle in 7.60×10⁴ N/C</h4>
+<div class="eq"><math display="block"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3.20</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>7.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>6.69</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>3.64</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>12</mn></mrow></msup><mspace width="0.2em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math></div></div>
+<div class="sol" id="s-a35"><h4>p.20 Q4: E that gives an electron 7.50×10¹² m/s²</h4>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>q</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mi>e</mi></msub><mi>a</mi></mrow><mrow><mi>e</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>7.50</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>12</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>42.7</mn><mspace width="0.2em"/><mtext>N/C</mtext></math></div></div>
+<div class="sol" id="s-a36"><h4>p.21 Q5: midway between +4.50 μC and −4.50 μC, 50.0 cm apart</h4>
+<p>Each is 0.250 m away and gives <math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>4.50</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>(</mo><mn>0.250</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>6.48</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup></math> N/C. Both point toward the negative charge, so they add:</p>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mn>2</mn><mo>(</mo><mn>6.48</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>1.30</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup><mspace width="0.2em"/><mtext>N/C toward the negative charge</mtext></math></div></div>
+<div class="sol" id="s-a37"><h4>p.21 Q6: midway between 3.0 μC and 6.0 μC, 0.80 m apart</h4>
+<p>Each is 0.40 m away. <math displaystyle="true" class="il"><msub><mi>E</mi><mn>3</mn></msub><mo>=</mo><mn>1.69</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup></math> N/C (pointing away from the 3.0 μC); <math displaystyle="true" class="il"><msub><mi>E</mi><mn>6</mn></msub><mo>=</mo><mn>3.38</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup></math> N/C (pointing away from the 6.0 μC). Like charges → opposite directions → subtract:</p>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mn>3.38</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>−</mo><mn>1.69</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>=</mo><mn>1.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>N/C, pointing toward the 3.0 μC charge</mtext></math></div></div>
+<div class="sol" id="s-a38"><h4>p.21 Q7: from 0.300 m to 0.450 m</h4>
+<div class="eq"><math display="block"><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mfrac><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow></mfrac><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>3.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>(</mo><mfrac><mrow><mn>0.300</mn></mrow><mrow><mn>0.450</mn></mrow></mfrac><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>N/C</mtext></math></div>
+<p>Inverse-square ratio, no need for Q. See <a href="background.html#algebra" target="ch06-background">B3</a>.</p></div>
+
+<h2 class="pg">6.4 · Potential energy and potential</h2>
+<div class="sol" id="s-a39"><h4>p.23 Ex. 1 (= p.24 Q2): electron in hydrogen, 5.0×10⁻¹¹ m</h4>
+<div class="eq"><math display="block"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mo>+</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mo>−</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mn>4.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>18</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext></math></div>
+<p>Negative: the electron is bound. See <a href="guide.html#pe" target="ch06-guide">A7</a>.</p></div>
+<div class="sol" id="s-a40"><h4>p.23 Ex. 2 (= p.24 Q3): work to bring 1.0 μC to 3.0 m from 1.0×10⁻⁴ C</h4>
+<div class="eq"><math display="block"><mi>W</mi><mo>=</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>3.0</mn></mrow></mfrac><mo>=</mo><mn>0.30</mn><mspace width="0.2em"/><mtext>J</mtext></math></div></div>
+<div class="sol" id="s-a41"><h4>p.23 Ex. 3 (= p.24 Q4): electron falls from 8.0×10⁻¹¹ m to 5.0×10⁻¹¹ m</h4>
+<div class="eq"><math display="block"><msub><mi>E</mi><mrow><mi>p</mi><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><mo>−</mo><mi>k</mi><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2.88</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>18</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext><mspace width="2em"/><msub><mi>E</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mo>−</mo><mi>k</mi><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mn>4.61</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>18</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext></math></div>
+<div class="eq"><math display="block"><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>1.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>18</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext></math></div>
+<p>It <b>loses 1.7×10⁻¹⁸ J</b>, released as a photon (≈ 11 eV).</p></div>
+<div class="sol" id="s-a42"><h4>p.24 Q1: +2.0 μC and +3.0 μC, 0.50 m apart</h4>
+<div class="eq"><math display="block"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>0.50</mn></mrow></mfrac><mo>=</mo><mn>0.11</mn><mspace width="0.2em"/><mtext>J</mtext></math></div></div>
+<div class="sol" id="s-a46"><h4>p.25 Q5: three charges on a line</h4>
+<p>Add the three <b>pairs</b>, keeping signs:</p>
+<div class="eq"><math display="block"><msub><mi>E</mi><mrow><mn>12</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi>k</mi><mo>(</mo><mn>2.0</mn><mo>)</mo><mo>(</mo><mo>−</mo><mn>3.0</mn><mo>)</mo><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup></mrow><mrow><mn>0.40</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.135</mn><mspace width="2em"/><msub><mi>E</mi><mrow><mn>13</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi>k</mi><mo>(</mo><mn>2.0</mn><mo>)</mo><mo>(</mo><mn>4.0</mn><mo>)</mo><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup></mrow><mrow><mn>1.00</mn></mrow></mfrac><mo>=</mo><mn>0.072</mn><mspace width="2em"/><msub><mi>E</mi><mrow><mn>23</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi>k</mi><mo>(</mo><mo>−</mo><mn>3.0</mn><mo>)</mo><mo>(</mo><mn>4.0</mn><mo>)</mo><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup></mrow><mrow><mn>0.60</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.18</mn></math></div>
+<div class="eq"><math display="block"><msub><mi>E</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>0.135</mn><mo>+</mo><mn>0.072</mn><mo>−</mo><mn>0.18</mn><mo>=</mo><mo>−</mo><mn>0.24</mn><mspace width="0.2em"/><mtext>J</mtext></math></div></div>
+<div class="sol" id="s-a47"><h4>p.25 Q6: bringing +2.0 μC to 0.10 m from each charge</h4>
+<p>Work = q × (potential at that point from the first two charges):</p>
+<div class="eq"><math display="block"><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>(</mo><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>0.10</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>k</mi><mo>(</mo><mo>−</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>0.10</mn></mrow></mfrac><mo>=</mo><mn>3.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>V</mtext><mspace width="2em"/><mi>W</mi><mo>=</mo><mi>q</mi><mi>V</mi><mo>=</mo><mo>(</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>3.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>0.72</mn><mspace width="0.2em"/><mtext>J</mtext></math></div>
+<p>The energy between the first two charges was already there; only the new pairs count.</p></div>
+<div class="sol" id="s-a48"><h4>p.25 Q7: where the third charge’s potential energy is zero</h4>
+<p>E<sub>p</sub> of q₀ is zero where the potential is zero: <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mo>(</mo><mo>−</mo><mi>Q</mi><mo>)</mo></mrow><mrow><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>k</mi><mo>(</mo><mn>4</mn><mi>Q</mi><mo>)</mo></mrow><mrow><mn>0.60</mn><mo>−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mn>0</mn></math>.</p>
+<div class="eq"><math display="block"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>0.60</mn><mo>−</mo><mi>x</mi></mrow></mfrac><mo>⇒</mo><mn>0.60</mn><mo>−</mo><mi>x</mi><mo>=</mo><mn>4</mn><mi>x</mi><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>0.12</mn><mspace width="0.2em"/><mtext>m from </mtext><mo>−</mo><mi>Q</mi></math></div></div>
+<div class="sol" id="s-a49"><h4>p.26 Ex. 1: potential at P, midway between 50 μC and −20 μC</h4>
+<div class="eq"><math display="block"><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>(</mo><mn>50</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>5.0</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>k</mi><mo>(</mo><mo>−</mo><mn>20</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>5.0</mn></mrow></mfrac><mo>=</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mo>−</mo><mn>3.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mo>=</mo><mn>5.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mspace width="0.2em"/><mtext>V</mtext></math></div>
+<p>Potential is a scalar: just add with signs. See <a href="guide.html#potential" target="ch06-guide">A8</a>.</p></div>
+<div class="sol" id="s-a50"><h4>p.27 Q1: 6.0 cm from 2.5 μC</h4>
+<div class="eq"><math display="block"><mi>V</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>0.060</mn></mrow></mfrac><mo>=</mo><mn>3.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>V</mtext></math></div></div>
+<div class="sol" id="s-a51"><h4>p.27 Q2: three charges in a line</h4>
+<p>Distances from P: Q₁ 0.075 m, Q₂ 0.175 m, Q₃ 0.275 m.</p>
+<div class="eq"><math display="block"><mi>V</mi><mo>=</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>(</mo><mfrac><mrow><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>0.075</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mo>−</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>0.175</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mo>−</mo><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>0.275</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>−</mo><mn>1.54</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>−</mo><mn>1.64</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>=</mo><mo>−</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>V</mtext></math></div></div>
+<div class="sol" id="s-a52"><h4>p.28 Q3: rectangle 6.0 cm × 8.0 cm</h4>
+<p>From P: Q₁ is 0.080 m away, Q₃ is 0.060 m away, Q₂ (diagonal) is <math displaystyle="true" class="il"><msqrt><mrow><msup><mn>0.06</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.08</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>0.10</mn></math> m away.</p>
+<div class="eq"><math display="block"><mi>V</mi><mo>=</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>(</mo><mfrac><mrow><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>0.080</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mo>−</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>0.10</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><mrow><mn>0.060</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mn>1.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>−</mo><mn>2.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>+</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>=</mo><mn>4.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>V</mtext></math></div></div>
+<div class="sol" id="s-a53"><h4>p.28 Q4: 0.080 μC moved from 45 cm to 15 cm from 5.0 μC</h4>
+<div class="eq"><math display="block"><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>k</mi><mo>(</mo><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>0.15</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>0.45</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>V</mtext><mspace width="2em"/><mi>W</mi><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>(</mo><mn>0.080</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext></math></div></div>
+
+<h2 class="pg">6.5 · Uniform fields</h2>
+<div class="sol" id="s-a54"><h4>p.30 Ex. 1: oil drop held still</h4>
+<p>Balanced: electric force up = weight down, so <math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mo>=</mo><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup></math> N.</p>
+<div class="eq"><math display="block"><mi>q</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>E</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup></mrow><mrow><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>18</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext></math></div>
+<p>Quick check with <a href="guide.html#conservation" target="ch06-guide">quantization</a>: 2.0×10⁻¹⁸ / 1.60×10⁻¹⁹ = 12.5 e. A real drop must carry a whole number of e, so real data would give 12e or 13e; textbook numbers are rounded.</p></div>
+<div class="sol" id="s-a55"><h4>p.30 Ex. 2: electron in E = 200. N/C</h4>
+<div class="eq"><math display="block"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>e</mi><mi>E</mi></mrow><mrow><msub><mi>m</mi><mi>e</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>200</mn><mo>.</mo><mo>)</mo></mrow><mrow><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>3.51</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>13</mn></mrow></msup><mspace width="0.2em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math></div>
+<p>Direction: opposite to E (electron is negative), toward the positive plate. The speed and plate length are only needed for the next steps (time in field, deflection). See <a href="guide.html#plate-motion" target="ch06-guide">A9</a>.</p></div>
+<div class="sol" id="s-a56"><h4>p.32 Ex. 1: 250 V across 4.0×10⁻³ m</h4>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>250</mn></mrow><mrow><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>6.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mspace width="0.2em"/><mtext>V/m</mtext></math></div>
+<p>Direction: from the + plate (connected to the battery’s + terminal, left) to the − plate (right). The 3.0×10⁻² m plate length is not needed. See <a href="guide.html#e-dv" target="ch06-guide">E = ΔV/d</a>.</p></div>
+<div class="sol" id="s-a57"><h4>p.32 Ex. 2: 1.0×10⁻⁶ C through 12 V</h4>
+<div class="eq"><math display="block"><mi>W</mi><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>12</mn><mo>)</mo><mo>=</mo><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext></math></div></div>
+<div class="sol" id="s-a58"><h4>p.33 Q1: 100. V across 1.00 cm</h4>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mn>100</mn><mo>.</mo></mrow><mrow><mn>0.0100</mn></mrow></mfrac><mo>=</mo><mn>1.00</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mspace width="0.2em"/><mtext>V/m (downward, from + to −)</mtext></math></div></div>
+<div class="sol" id="s-a59"><h4>p.33 Q2: proton through 300 V</h4>
+<div class="eq"><math display="block"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>⇒</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msub><mi>m</mi><mi>p</mi></msub><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>e</mi><mo>Δ</mo><mi>V</mi><mo>⇒</mo><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>300</mn><mo>)</mo></mrow><mrow><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>2.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>m/s</mtext></math></div>
+<p>The gap (0.040 m) is not needed when you use energy. See <a href="background.html#energy" target="ch06-background">B7</a>.</p></div>
+<div class="sol" id="s-a60"><h4>p.33 Q3: 50.0 V, 3.0 cm</h4>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mn>50.0</mn></mrow><mrow><mn>0.030</mn></mrow></mfrac><mo>=</mo><mn>1.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup><mspace width="0.2em"/><mtext>V/m</mtext></math></div></div>
+<div class="sol" id="s-a61"><h4>p.34 Q4a: E = 800. N/C, d = 5.0 cm</h4>
+<div class="eq"><math display="block"><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>E</mi><mi>d</mi><mo>=</mo><mo>(</mo><mn>800</mn><mo>.</mo><mo>)</mo><mo>(</mo><mn>0.050</mn><mo>)</mo><mo>=</mo><mn>40</mn><mo>.</mo><mspace width="0.2em"/><mtext>V</mtext></math></div></div>
+<div class="sol" id="s-a62"><h4>p.34 Q4b: electron moved from + to − plate</h4>
+<div class="eq"><math display="block"><mi>W</mi><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>40</mn><mo>.</mo><mo>)</mo><mo>=</mo><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>18</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext></math></div>
+<p>The electron is pulled toward the + plate, so moving it to the − plate is “uphill”: you do +6.4×10⁻¹⁸ J of work (the field does −6.4×10⁻¹⁸ J) and its E<sub>p</sub> increases by that much.</p></div>
+<div class="sol" id="s-a63"><h4>p.34 Q5: E = 4.0×10³ N/C with 12 V</h4>
+<div class="eq"><math display="block"><mi>d</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>E</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width="0.2em"/><mtext>m</mtext><mspace width="0.25em"/><mo>(</mo><mn>3.0</mn><mspace width="0.2em"/><mtext>mm</mtext><mo>)</mo></math></div></div>
+<div class="sol" id="s-a64"><h4>p.35 Q6a: E = 2.4×10⁴ N/C, d = 1.8 cm</h4>
+<div class="eq"><math display="block"><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>E</mi><mi>d</mi><mo>=</mo><mo>(</mo><mn>2.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>0.018</mn><mo>)</mo><mo>=</mo><mn>4.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>2</mn></mrow></msup><mspace width="0.2em"/><mtext>V</mtext></math></div></div>
+<div class="sol" id="s-a65"><h4>p.35 Q6b: deuteron accelerated across the plates</h4>
+<p>A deuteron has charge +e (one proton; the neutron is neutral).</p>
+<div class="eq"><math display="block"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>432</mn><mo>)</mo><mo>=</mo><mn>6.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>17</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext></math></div></div>
+<div class="sol" id="s-a66"><h4>p.35 Q7: proton moved 3.0 cm perpendicular, then parallel</h4>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mn>75</mn></mrow><mrow><mn>0.060</mn></mrow></mfrac><mo>=</mo><mn>1.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup><mspace width="0.2em"/><mtext>V/m</mtext><mspace width="2em"/><msub><mi>W</mi><mi>perp</mi></msub><mo>=</mo><mi>q</mi><mi>E</mi><mi>d</mi><mo>&#x27;</mo><mo>=</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>0.030</mn><mo>)</mo><mo>=</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>18</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext></math></div>
+<p>(It moves through half the gap, so half the voltage: 37.5 V.) <b>Parallel to the plates: W = 0</b>, because the motion is perpendicular to the force. See <a href="guide.html#plate-motion" target="ch06-guide">A9</a>.</p></div>
+<div class="sol" id="s-a67"><h4>p.36 Q8a: kinetic energy of each particle (10 000 V)</h4>
+<div class="eq"><math display="block"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mi>e</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup><mspace width="0.2em"/><mtext>J</mtext><mtext> each</mtext></math></div>
+<p>Same charge size, same voltage → same energy for electron and proton.</p></div>
+<div class="sol" id="s-a68"><h4>p.36 Q8b: final speeds</h4>
+<div class="eq"><math display="block"><msub><mi>v</mi><mi>e</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mo>(</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>5.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>7</mn></mrow></msup><mspace width="0.2em"/><mtext>m/s</mtext><mspace width="2em"/><msub><mi>v</mi><mi>p</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mo>(</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>1.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup><mspace width="0.2em"/><mtext>m/s</mtext></math></div>
+<p>(At 20% of light speed the electron is starting to need relativity, but this classical answer is what Physics 12 expects.)</p></div>
+<div class="sol" id="s-a69"><h4>p.36 Q8c: field strength</h4>
+<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>0.10</mn></mrow></mfrac><mo>=</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mspace width="0.2em"/><mtext>V/m</mtext></math></div></div>
+<div class="sol" id="s-a70"><h4>p.36 Q8d: accelerations</h4>
+<div class="eq"><math display="block"><msub><mi>a</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><mi>e</mi><mi>E</mi></mrow><mrow><msub><mi>m</mi><mi>e</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>16</mn></mrow></msup><mspace width="0.2em"/><msup><mtext>m/s</mtext><mn>2</mn></msup><mspace width="2em"/><msub><mi>a</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>9.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>12</mn></mrow></msup><mspace width="0.2em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math></div>
+<p>Same force, but the electron is 1836× lighter, so its acceleration is 1836× greater.</p></div>
+
+</div><script>function printCheat(){document.body.classList.add("print-cs");window.print();}window.addEventListener("afterprint",()=>document.body.classList.remove("print-cs"));</script><script>window.name='ch06-solutions';</script><script src="../assets/app.js"></script><script>P12.touch()</script><a class="back" href="#" onclick="window.scrollTo(0,0);return false">↑ Top</a></body></html>

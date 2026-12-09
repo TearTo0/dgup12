@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="p12-sw" content="../sw.js"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>Physics 12 · Ch 6 · Study Guide · Part B: Background</title><style>
+:root{--ink:#1f2430;--muted:#5d6675;--accent:#2557c7;--bg:#f6f5f2;--card:#fff;--line:#e3e1db}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{margin:0;font-size:26px}
+header.top a{font-size:14px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+p.intro{color:var(--muted);margin:4px 0 18px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 28px;font-size:14.5px}
+.toc ul{margin:6px 0 0;padding-left:18px;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;margin:2px 0}
+.toc li.t1{list-style:none;margin:8px 0 2px -18px;font-weight:600}
+h1{font-size:23px;margin:40px 0 6px;padding-top:6px;border-top:2px solid var(--ink)}
+p.lead{color:var(--muted);margin-top:4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 24px 16px;margin:18px 0}
+h2{font-size:19px;margin:18px 0 8px}
+h2.pg{font-size:16px;margin:30px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+h3{font-size:16px;margin:18px 0 6px}
+h4{font-size:15px;margin:0 0 6px}
+.ref{font-size:12px;font-weight:500;color:var(--muted);background:#f0efe9;border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f3ef}
+.eq{text-align:center;margin:10px 0;overflow-x:auto}
+math{font-size:1.08em}
+math.il{vertical-align:middle;margin:0 2px}
+.tip,.warn,.ex{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.tip{background:#eef5ff;border-left:4px solid #5b8def}
+.warn{background:#fff4ec;border-left:4px solid #e48a3c}
+.ex{background:#f3f8f0;border-left:4px solid #6aa84f}
+.sol{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:10px 0}
+.sol:target,section:target{outline:3px solid #f1c94b;outline-offset:2px}
+.diagram{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:#f7f7f5;padding:8px;border-radius:6px}
+.back{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;border-radius:20px;padding:7px 14px;font-size:13px;opacity:.85}
+.back:hover{opacity:1;text-decoration:none}
+@media (max-width:640px){.toc ul{columns:1}}
+section.cs{padding:6px 20px 16px}
+.cs-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cs-print{font:13px -apple-system,system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 11px;cursor:pointer}
+.cs-print:hover{border-color:var(--accent);color:var(--accent)}
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.cs-box{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13.5px;line-height:1.45;background:#fcfcfa}
+.cs-box h3{margin:0 0 4px;font-size:14px;color:var(--accent)}
+.cs-box ul{margin:4px 0;padding-left:16px}.cs-box li{margin:2px 0}
+.cs-box .eq{margin:4px 0;overflow:visible}
+.cs-wide{grid-column:1/-1}
+.cs-t{margin:2px 0;font-size:13px}.cs-t td,.cs-t th{padding:3px 6px}
+.cs-n{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.cs-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cs-grid{grid-template-columns:1fr}}
+@media print{
+  body.print-cs .wrap>*:not(#cheatsheet){display:none!important}
+  body.print-cs section.cs{border:none;padding:0;margin:0;break-inside:auto}
+  body.print-cs .cs-head h2{margin:0 0 4px}
+  body.print-cs .cs-box{font-size:11px;padding:5px 8px;break-inside:avoid}
+  body.print-cs .cs-grid{gap:6px;grid-template-columns:repeat(3,1fr)}
+  body.print-cs .cs-wide{grid-column:1/-1}
+  .eq{overflow:visible}
+  .cs-print{display:none}
+  @page{margin:12mm}
+}
+
+@media print{.back,.toc{display:none}section,.sol{break-inside:avoid;border-color:#ccc}body{background:#fff}}
+
+html{scroll-padding-top:64px}
+nav.pages{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 0 16px;font-size:13.5px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+nav.pages a{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;color:var(--ink)}
+nav.pages a.home{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav.pages a:hover{text-decoration:none;border-color:var(--accent)}
+.practice{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;background:#f4f1ff;border:1px solid #e1dafc;border-radius:10px;padding:6px 10px;margin:4px 0 12px}
+.practice b{color:#5b3fc4;margin-right:2px}
+.practice a{background:#fff;border:1px solid #e1dafc;border-radius:14px;padding:1px 9px}
+.focus td:nth-child(3){white-space:nowrap}
+.bar{display:inline-block;height:9px;background:#7c4ddb;border-radius:5px;vertical-align:middle;margin-right:6px}
+@media (max-width:640px){.eq{font-size:.92em}.wrap{padding:12px 12px 80px}section{padding:4px 14px 12px}h1{font-size:21px}table{font-size:13.5px;display:block;overflow-x:auto}}
+@media print{nav.pages,.practice{display:none}}
+
+.def{background:#fffbe8;border:1px solid #f1dc8f;border-left:4px solid #e3b53a;border-radius:8px;padding:8px 14px;margin:6px 0 14px;font-size:15.5px}
+.def>b.lbl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9a7412;margin-bottom:2px}
+.def p{margin:4px 0}
+table.map td,table.map th{text-align:center;vertical-align:middle}
+table.map td{font-size:15px;background:#fcfcfa}
+.muted{color:var(--muted);font-weight:400;font-size:12.5px}
+.qidx{background:#f4f3ef;border-radius:10px;padding:10px 14px;font-size:14px;line-height:2.1;margin:10px 0 6px}
+.qidx a{display:inline-block;min-width:26px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 6px;margin:0 1px}
+.life{background:#eef8f6;border-left:4px solid #2a9d8f;border-radius:8px;padding:7px 12px;margin:8px 0 4px;font-size:14.5px}
+.life b{color:#1d7a6f}
+#connections h4{font-size:15.5px;margin:20px 0 6px;color:var(--accent)}
+nav.pages a.cur{border-color:var(--accent);color:var(--accent);font-weight:600}</style></head>
+<body><div class="wrap">
+<nav class="pages"><a class="home" href="index.html">← Chapter home</a><a href="guide.html" target="ch06-guide">A · Concepts</a><a class="cur" href="background.html" target="ch06-background">B · Background</a><a href="solutions.html" target="ch06-solutions">Cheatsheet & solutions</a><a href="check.html" target="_self">Concept check</a><a href="exam.html" target="_self">Exam practice</a></nav>
+<header class="top"><h1 style="border:none;margin:0;padding:0">Physics 12 · Ch 6 · Study Guide · Part B: Background</h1></header>
+<p class="intro">The math, chemistry and Physics 11 ideas that Chapter 6 builds on. Come here when a step in Part A or in a solution feels shaky.</p>
+<nav class="toc"><b>Contents</b><ul><li class="t1"><a href="#part-b">Part B · Background you need first</a></li><li><a href="#atoms">B1. Atoms and where charge comes from (Chemistry)</a></li><li><a href="#sci-notation">B2. Scientific notation, prefixes and significant figures (Math)</a></li><li><a href="#algebra">B3. Rearranging formulas and proportional reasoning (Math)</a></li><li><a href="#vectors">B4. Vectors, trigonometry and adding forces (Math / Physics 11)</a></li><li><a href="#newton">B5. Forces and Newton’s second law (Physics 11)</a></li><li><a href="#circular">B6. Uniform circular motion (Physics 11/12)</a></li><li><a href="#energy">B7. Work and energy (Physics 11)</a></li><li><a href="#gravity">B8. Gravity: the model for everything in this chapter (Physics 11/12)</a></li></ul></nav>
+
+<h1 id="part-b">Part B · Background you need first</h1>
+<p class="lead">Chapter 6 uses ideas from Chemistry 11, Math 10–12 and Physics 11. If a step in a solution feels confusing, the missing piece is usually in this part.</p>
+
+<section id="atoms">
+<h2>B1. Atoms and where charge comes from (Chemistry)</h2>
+<p>All ordinary matter is built from atoms. Each atom has a tiny, dense <b>nucleus</b> surrounded by a cloud of <b>electrons</b>.</p>
+<table>
+<tr><th>Particle</th><th>Where</th><th>Charge</th><th>Mass</th></tr>
+<tr><td>proton (p⁺)</td><td>nucleus</td><td><math displaystyle="true" class="il"><mo>+</mo><mi>e</mi><mo>=</mo><mo>+</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext></math></td><td><math displaystyle="true" class="il"><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup><mspace width="0.2em"/><mtext>kg</mtext></math></td></tr>
+<tr><td>neutron (n⁰)</td><td>nucleus</td><td>0</td><td><math displaystyle="true" class="il"><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup><mspace width="0.2em"/><mtext>kg</mtext></math></td></tr>
+<tr><td>electron (e⁻)</td><td>around the nucleus</td><td><math displaystyle="true" class="il"><mo>−</mo><mi>e</mi><mo>=</mo><mo>−</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width="0.2em"/><mtext>C</mtext></math></td><td><math displaystyle="true" class="il"><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup><mspace width="0.2em"/><mtext>kg</mtext></math></td></tr>
+</table>
+<ul>
+<li>A proton and an electron have charges of <b>exactly the same size</b> but opposite sign. A proton is about <b>1836 times heavier</b>.</li>
+<li>The <b>atomic number</b> Z = number of protons. A neutral atom has Z electrons too, so its net charge is zero (e.g. gold, Z = 79: 79 p⁺ and 79 e⁻).</li>
+<li>An atom that gains electrons becomes a <b>negative ion</b> (anion, e.g. Cl⁻); one that loses electrons becomes a <b>positive ion</b> (cation, e.g. Na⁺). Charging an object in this chapter is the same idea on a large scale: the object as a whole gains or loses electrons.</li>
+<li>The protons are held in the nucleus by the very strong <b>nuclear force</b>. Ordinary rubbing or touching can never pull protons out. That is why in electrostatics <b>only electrons move</b>.</li>
+<li><b>Valence (outermost) electrons</b> are farthest from the nucleus and most shielded by inner electrons, so they are the easiest to remove. They are the electrons that move between objects.</li>
+</ul>
+<div class="tip"><b>Chemistry link: why metals conduct.</b> In metallic bonding the valence electrons are not tied to one atom. They form a “sea” of <i>delocalized</i> electrons that can drift through the whole metal. In covalent or ionic solids such as plastic, glass and rubber, the electrons are locked into bonds, so they cannot flow. This is the microscopic reason for conductors and insulators (<a href="guide.html#conductors" target="ch06-guide">A2</a>).</div>
+</section>
+
+<section id="sci-notation">
+<h2>B2. Scientific notation, prefixes and significant figures (Math)</h2>
+<h3>Scientific notation</h3>
+<p>A number is written as <math displaystyle="true" class="il"><mi>a</mi><mo>×</mo><msup><mn>10</mn><mrow><mi>n</mi></mrow></msup></math> with <math displaystyle="true" class="il"><mn>1</mn><mo>≤</mo><mi>a</mi><mo>&lt;</mo><mn>10</mn></math>. Example: <math displaystyle="true" class="il"><mn>0.000</mn><mspace width="0.2em"/><mn>000</mn><mspace width="0.2em"/><mn>000</mn><mspace width="0.2em"/><mn>16</mn><mo>=</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup></math>.</p>
+<ul>
+<li>Multiply: multiply the front numbers, <b>add</b> exponents: <math displaystyle="true" class="il"><mo>(</mo><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></math>.</li>
+<li>Divide: divide the front numbers, <b>subtract</b> exponents: <math displaystyle="true" class="il"><mfrac><mrow><mn>8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>8</mn></mrow></msup></math>.</li>
+<li>Square: square the front number, <b>double</b> the exponent: <math displaystyle="true" class="il"><mo>(</mo><mn>5.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>28.09</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>22</mn></mrow></msup><mo>=</mo><mn>2.809</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>21</mn></mrow></msup></math>.</li>
+<li>Square root: make the exponent even first: <math displaystyle="true" class="il"><msqrt><mrow><mn>4.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>49</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup></mrow></msqrt><mo>=</mo><mn>7</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math>.</li>
+</ul>
+<h3>SI prefixes used in this chapter</h3>
+<table>
+<tr><th>Prefix</th><th>Symbol</th><th>Factor</th><th>Example</th></tr>
+<tr><td>centi</td><td>c</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></math></td><td>45.0 cm = 0.450 m</td></tr>
+<tr><td>milli</td><td>m</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td><td>4.0 mm = <math displaystyle="true" class="il"><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math> m</td></tr>
+<tr><td>micro</td><td>μ</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math></td><td>2.5 μC = <math displaystyle="true" class="il"><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math> C; 1.0 μm = <math displaystyle="true" class="il"><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math> m</td></tr>
+<tr><td>nano</td><td>n</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math></td><td>4.0 nC = <math displaystyle="true" class="il"><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math> C</td></tr>
+<tr><td>kilo</td><td>k</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup></math></td><td>10 kV = <math displaystyle="true" class="il"><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>4</mn></mrow></msup></math> V</td></tr>
+</table>
+<div class="warn"><b>Most common mistake in this chapter:</b> forgetting to convert μC to C, or cm to m, before using <math displaystyle="true" class="il"><mi>k</mi><mo>=</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mspace width="0.2em"/><msup><mtext>N·m</mtext><mn>2</mn></msup><mo>/</mo><msup><mtext>C</mtext><mn>2</mn></msup></math>. The constant k is in SI units, so <b>every</b> quantity must be in C, m, N, J, V.</div>
+<h3>Calculator entry</h3>
+<p>Use the <b>EE</b> (or <b>EXP</b>, <b>×10ˣ</b>) key: type 1.6 EE −19, not 1.6 × 10 ^ −19 (the second way breaks when you divide). Put denominators in brackets: k·q₁·q₂ ÷ (d²).</p>
+<h3>Significant figures</h3>
+<p>Give the answer with the same number of significant figures as the <b>least precise</b> value in the question (usually 2 or 3 here). Keep extra digits during the calculation and round only at the end. A trailing decimal point, like “200.” or “800.”, means the zeros count (3 sig figs).</p>
+</section>
+
+<section id="algebra">
+<h2>B3. Rearranging formulas and proportional reasoning (Math)</h2>
+<h3>Isolating a variable</h3>
+<p>Do the same operation to both sides. For Coulomb’s law solved for d:</p>
+<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"/><mo>⇒</mo><mspace width="0.25em"/><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>F</mi></mrow></mfrac><mspace width="0.25em"/><mo>⇒</mo><mspace width="0.25em"/><mi>d</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>F</mi></mrow></mfrac></mrow></msqrt></math></div>
+<h3>Ratio (scaling) method</h3>
+<p>When a question asks “what happens to F if…”, you do not need numbers. Write the formula with the change factors and see what multiplies F.</p>
+<div class="ex">If <math displaystyle="true" class="il"><mi>F</mi><mo>∝</mo><mfrac><mrow><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math> and both charges double while d halves: <math displaystyle="true" class="il"><msub><mi>F</mi><mrow><mi>n</mi><mi>e</mi><mi>w</mi></mrow></msub><mo>∝</mo><mfrac><mrow><mo>(</mo><mn>2</mn><msub><mi>Q</mi><mn>1</mn></msub><mo>)</mo><mo>(</mo><mn>2</mn><msub><mi>Q</mi><mn>2</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>d</mi><msup><mo>)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></mfrac><mo>·</mo><mfrac><mrow><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>16</mn><mi>F</mi></math>.</div>
+<p><b>Inverse-square</b> means: multiply the distance by n and the quantity is divided by n². Distance ×2 → ¼; ×3 → 1/9; ×½ → ×4.</p>
+<p><b>Inverse</b> (not squared), as in <math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math> and <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math>: distance ×2 → ½.</p>
+<p><b>Square-root</b> relationships, as in <math displaystyle="true" class="il"><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>q</mi></mrow><mrow><mi>m</mi><mi>r</mi></mrow></mfrac></mrow></msqrt></math>: r ×2 → v × <math displaystyle="true" class="il"><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>≈</mo><mn>0.71</mn></math>.</p>
+</section>
+
+<section id="vectors">
+<h2>B4. Vectors, trigonometry and adding forces (Math / Physics 11)</h2>
+<p>Force and electric field are <b>vectors</b>: they have size (magnitude) <i>and</i> direction. Energy and potential are <b>scalars</b>: just a number with a sign.</p>
+<h3>Right-triangle trigonometry (SOH CAH TOA)</h3>
+<div class="eq"><math display="block"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mtext>opp</mtext></mrow><mrow><mtext>hyp</mtext></mrow></mfrac><mspace width="2em"/><mi>cos</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mtext>adj</mtext></mrow><mrow><mtext>hyp</mtext></mrow></mfrac><mspace width="2em"/><mi>tan</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mtext>opp</mtext></mrow><mrow><mtext>adj</mtext></mrow></mfrac><mspace width="2em"/><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></math></div>
+<h3>Breaking a vector into components</h3>
+<p>A vector of size F at angle θ above the +x axis has <math displaystyle="true" class="il"><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mi>F</mi><mi>cos</mi><mi>θ</mi></math>, <math displaystyle="true" class="il"><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mi>F</mi><mi>sin</mi><mi>θ</mi></math>. Pick signs from the direction: right/up are +, left/down are −.</p>
+<h3>Adding vectors (the method for every 2-D force or field problem)</h3>
+<ol>
+<li>Draw each individual vector on a diagram at the charge you care about.</li>
+<li>Split each into x and y components with signs.</li>
+<li>Add all x components: <math displaystyle="true" class="il"><mo>Σ</mo><msub><mi>F</mi><mi>x</mi></msub></math>. Add all y components: <math displaystyle="true" class="il"><mo>Σ</mo><msub><mi>F</mi><mi>y</mi></msub></math>.</li>
+<li>Magnitude: <math displaystyle="true" class="il"><mi>F</mi><mo>=</mo><msqrt><mrow><mo>(</mo><mo>Σ</mo><msub><mi>F</mi><mi>x</mi></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mo>Σ</mo><msub><mi>F</mi><mi>y</mi></msub><msup><mo>)</mo><mn>2</mn></msup></mrow></msqrt></math>.</li>
+<li>Direction: <math displaystyle="true" class="il"><mi>θ</mi><mo>=</mo><msup><mi>tan</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>|</mo><mfrac><mrow><mo>Σ</mo><msub><mi>F</mi><mi>y</mi></msub></mrow><mrow><mo>Σ</mo><msub><mi>F</mi><mi>x</mi></msub></mrow></mfrac><mo>|</mo></math>, then describe it in words (e.g. “41° below the −x axis”).</li>
+</ol>
+<p>If the two vectors are at 90° to each other you can skip components: use Pythagoras directly.</p>
+<p><b>Equilateral triangle facts:</b> all angles 60°; the height of a triangle with side s is <math displaystyle="true" class="il"><mi>s</mi><mi>sin</mi><msup><mn>60</mn><mo>°</mo></msup><mo>=</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mi>s</mi></math>.</p>
+</section>
+
+<section id="newton">
+<h2>B5. Forces and Newton’s second law (Physics 11)</h2>
+<div class="eq"><math display="block"><mo>Σ</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi><mspace width="2em"/><mo>⇒</mo><mspace width="2em"/><mi>a</mi><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow><mrow><mi>m</mi></mrow></mfrac></math></div>
+<ul>
+<li>Units: 1 N = 1 kg·m/s². Acceleration points the same way as the net force.</li>
+<li>Weight: <math displaystyle="true" class="il"><msub><mi>F</mi><mi>g</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi></math> with g = 9.8 N/kg (= 9.8 m/s²).</li>
+<li><b>Equilibrium</b> (at rest or constant velocity): forces balance, <math displaystyle="true" class="il"><mo>Σ</mo><mi>F</mi><mo>=</mo><mn>0</mn></math>. In the oil-drop example the upward electric force equals the weight.</li>
+<li>Newton’s third law: if A pushes B with force F, B pushes A with an equal and opposite force. Two charges always feel the <b>same size</b> force from each other, even if one charge is much bigger.</li>
+</ul>
+<p>For electrons and protons the electric force is so much larger than gravity that we <b>ignore gravity</b> unless told otherwise.</p>
+</section>
+
+<section id="circular">
+<h2>B6. Uniform circular motion (Physics 11/12)</h2>
+<p>Something moving in a circle at constant speed is always accelerating toward the centre. The force that causes this is the <b>centripetal force</b>; in an atom it is the electric attraction of the nucleus.</p>
+<div class="eq"><math display="block"><msub><mi>F</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mspace width="2em"/><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mspace width="2em"/><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>v</mi></mrow></mfrac></math></div>
+<p>Setting electric force = centripetal force for an orbiting electron:</p>
+<div class="eq"><math display="block"><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mspace width="0.25em"/><mo>⇒</mo><mspace width="0.25em"/><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><mi>m</mi><mi>r</mi></mrow></mfrac></mrow></msqrt></math></div>
+<p>So <math displaystyle="true" class="il"><mi>v</mi><mo>∝</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mi>r</mi></msqrt></mrow></mfrac></math>: a bigger orbit means a slower electron.</p>
+</section>
+
+<section id="energy">
+<h2>B7. Work and energy (Physics 11)</h2>
+<ul>
+<li><b>Work</b>: <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>F</mi><mi>d</mi></math> when the force is along the motion (more generally <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>F</mi><mi>d</mi><mi>cos</mi><mi>θ</mi></math>). If the motion is perpendicular to the force, <math displaystyle="true" class="il"><mi>θ</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> and <b>W = 0</b>.</li>
+<li><b>Kinetic energy</b>: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math>, so <math displaystyle="true" class="il"><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><msub><mi>E</mi><mi>k</mi></msub></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></math>.</li>
+<li><b>Potential energy</b> is stored energy due to position in a field (gravity: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi>h</mi></math> near Earth).</li>
+<li><b>Conservation of energy</b>: if only the field does work, <math displaystyle="true" class="il"><msub><mi>E</mi><mi>k</mi></msub><mo>+</mo><msub><mi>E</mi><mi>p</mi></msub></math> stays constant. Potential energy lost = kinetic energy gained.</li>
+<li>The work done by an outside agent to move something slowly (no change in E<sub>k</sub>) equals the change in its potential energy: <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub></math>.</li>
+<li>The unit of energy is the joule: 1 J = 1 N·m.</li>
+</ul>
+</section>
+
+<section id="gravity">
+<h2>B8. Gravity: the model for everything in this chapter (Physics 11/12)</h2>
+<p>Electrostatics was built by copying Newton’s gravity. If you know one, you know the other.</p>
+<table>
+<tr><th></th><th>Gravity</th><th>Electricity</th></tr>
+<tr><td>Source</td><td>mass m (always +)</td><td>charge Q (+ or −)</td></tr>
+<tr><td>Force law</td><td><math displaystyle="true" class="il"><msub><mi>F</mi><mi>g</mi></msub><mo>=</mo><mfrac><mrow><mi>G</mi><msub><mi>m</mi><mn>1</mn></msub><msub><mi>m</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><msub><mi>F</mi><mi>E</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td></tr>
+<tr><td>Constant</td><td><math displaystyle="true" class="il"><mi>G</mi><mo>=</mo><mn>6.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></math> N·m²/kg²</td><td><math displaystyle="true" class="il"><mi>k</mi><mo>=</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></math> N·m²/C²</td></tr>
+<tr><td>Attract / repel</td><td>always attracts</td><td>opposites attract, likes repel</td></tr>
+<tr><td>Field</td><td><math displaystyle="true" class="il"><mi>g</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math> (N/kg)</td><td><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>Q</mi></mrow></mfrac></math> (N/C)</td></tr>
+<tr><td>Field of a point source</td><td><math displaystyle="true" class="il"><mi>g</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mi>m</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td></tr>
+<tr><td>Potential energy (zero at ∞)</td><td><math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>G</mi><msub><mi>m</mi><mn>1</mn></msub><msub><mi>m</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math></td></tr>
+<tr><td>Uniform field</td><td>near Earth’s surface</td><td>between parallel plates</td></tr>
+</table>
+<p>The electric constant is about <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mn>20</mn></mrow></msup></math> times bigger than G. That is why a comb can lift paper against the gravity of the whole Earth.</p>
+</section>
+
+</div><script>window.name='ch06-background';</script><script src="../assets/app.js"></script><script>P12.touch()</script><a class="back" href="#" onclick="window.scrollTo(0,0);return false">↑ Top</a></body></html>
