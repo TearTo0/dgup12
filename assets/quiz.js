@@ -31,7 +31,7 @@
       <div class="parts"></div>
       <div class="conf">How sure are you? <button data-c="sure">Sure</button><button data-c="guess">Guessing</button></div>
       <div class="hintarea"></div>
-      <div class="acts"><button class="btn pri sm chk">Check answer</button>${(q.hints || []).length && !opt.noHints ? '<button class="btn sm hintb">Hint</button>' : ''}<button class="btn sm ghost show">Show solution</button></div>
+      <div class="acts">${(q.hints || []).length && !opt.noHints ? '<button class="btn sm hintb">Hint</button>' : ''}<button class="btn sm ghost show">Show solution</button></div>
       <div class="fb"></div></div>`;
     const parts = $('.parts', el);
     const sel = st.sel || {}, nums = st.num || {};
@@ -63,7 +63,7 @@
         const s = r.querySelector('select'); if (s) s.onchange = e => { nums[pi] = Object.assign(nums[pi] || {}, { d: e.target.value }); persist(); };
         box.appendChild(r);
       } else if (p.kind === 'self') {
-        box.appendChild(h('textarea', { class: 'why-in', rows: 4, placeholder: 'Write your answer, then press Check to compare with the model answer.' }, ''));
+        box.appendChild(h('textarea', { class: 'why-in', rows: 4, placeholder: 'Write your answer, then press Check all answers (bottom bar) to compare with the model answer.' }, ''));
         box.querySelector('textarea').value = nums[pi] && nums[pi].t || '';
         box.querySelector('textarea').oninput = e => { nums[pi] = { t: e.target.value }; persist(); };
       }
@@ -124,7 +124,7 @@
       if (!silent) {
         const gain = P.record(q.id, ok, conf, q.c, { set: q.set, review: PAGE.mode === 'review', noXP: opt.noXP });
         st.graded = true; st.ok = ok; persist(); P.paintStats();
-        if (gain && !opt.quiet) P.fly($('.chk', el) || el, '+' + gain + ' XP');
+        if (gain && !opt.quiet && !bulk) P.fly(el, '+' + gain + ' XP');
         if (opt.onGraded) opt.onGraded(q, ok);
       }
     }
@@ -134,11 +134,8 @@
       if (!res.selfPending) finish(res.all, silent);
       return res;
     };
-    $('.chk', el).onclick = () => {
-      const answered = q.parts.every((p, pi) => p.kind === 'self' || (p.kind === 'choice' ? sel[pi] != null : (nums[pi] && nums[pi].v)));
-      if (!answered) { P.toast('Answer every part first'); return; }
-      el.check(false);
-    };
+    // answered = every part has an answer (a written answer counts for self-marked parts)
+    el.ready = () => q.parts.every((p, pi) => p.kind === 'self' ? !!(nums[pi] && (nums[pi].t || '').trim()) : p.kind === 'choice' ? sel[pi] != null : !!(nums[pi] && nums[pi].v));
     $('.show', el).onclick = () => { feedback({ all: false, selfPending: false }); $('.verdict', el).textContent = 'Solution'; $('.verdict', el).className = 'verdict'; };
     if (opt.noHints || opt.hideFeedback) { const s = $('.show', el); s.remove(); }
     // restore a graded card without recording again
@@ -147,6 +144,24 @@
     return el;
   }
   function zoom(src) { let z = $('.zoom'); if (!z) { z = h('div', { class: 'zoom' }); z.onclick = () => z.classList.remove('on'); document.body.appendChild(z); } z.innerHTML = `<img src="${src}">`; z.classList.add('on'); }
+
+  // ---------- check all answers (bottom bar) ----------
+  let bulk = false;
+  const cab = $('#checkall');
+  if (cab) {
+    if (PAGE.mode === 'challenge') cab.remove();
+    else cab.onclick = () => {
+      const open = [...main.querySelectorAll('.q')].filter(c => c.check && !c.classList.contains('done'));
+      const ready = open.filter(c => c.ready()), skipped = open.length - ready.length;
+      if (!ready.length) { P.toast(open.length ? 'Answer some questions first' : 'Everything here is already checked'); return; }
+      bulk = true; let ok = 0;
+      try { ready.forEach(c => { const r = c.check(false); if (r.all && !r.selfPending) ok++; }); } finally { bulk = false; }
+      P.toast(`Checked ${ready.length}: ${ok} correct` + (skipped ? ` · ${skipped} not answered yet` : ''));
+      const first = ready.find(c => c.classList.contains('bad')) || ready[0];
+      const det = first.closest('details'); if (det) det.open = true;
+      first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
 
   // ---------- progress bar ----------
   function bar(items, label) {
@@ -174,7 +189,7 @@
       tabs.querySelectorAll('button').forEach(b => b.onclick = () => { cur = +b.dataset.t; history.replaceState(null, '', cur === 2 ? '#level2' : '#'); draw(); scrollTo(0, 0); });
       main.innerHTML = '';
       if (cur === 1) {
-        main.appendChild(h('p', { class: 'sub' }, `${L1.length} quick questions, about 15 minutes. Answer, tap <b>Sure</b> or <b>Guessing</b>, then <b>Check answer</b>. A lucky guess still counts as a gap, so be honest. When you finish, your concept map shows what to fix.`));
+        main.appendChild(h('p', { class: 'sub' }, `${L1.length} quick questions, about 15 minutes. Answer, tap <b>Sure</b> or <b>Guessing</b>, then press <b>Check all answers</b> in the bottom bar. A lucky guess still counts as a gap, so be honest. When you finish, your concept map shows what to fix.`));
         const sum = h('div', { class: 'card', id: 'summary' }); main.appendChild(sum);
         L1.forEach((q, i) => main.appendChild(card(q, i, { onGraded: upd })));
         function upd() {
@@ -259,7 +274,7 @@
     $('#start').onclick = () => {
       const qs = pool.slice().sort(() => Math.random() - .5).slice(0, N);
       qs.forEach(q => P.saveAns(q.id, {}));
-      main.innerHTML = ''; const cards = qs.map((q, i) => { const c = card(q, i, { fresh: true, noHints: true, hideFeedback: true, quiet: true, num: 'Q' + (i + 1) }); c.querySelector('.chk').style.display = 'none'; main.appendChild(c); return c; });
+      main.innerHTML = ''; const cards = qs.map((q, i) => { const c = card(q, i, { fresh: true, noHints: true, hideFeedback: true, quiet: true, num: 'Q' + (i + 1) }); main.appendChild(c); return c; });
       const fin = h('button', { class: 'btn pri', style: 'width:100%;margin-top:8px' }, 'Finish and see my score'); main.appendChild(fin);
       const end = Date.now() + MIN * 60e3;
       const tick = setInterval(() => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); $('.bbar .txt').textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('.bbar .pbar i').style.width = (100 * s / (MIN * 60)) + '%'; if (!s) finish(); }, 500);
