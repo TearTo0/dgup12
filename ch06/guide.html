@@ -50,6 +50,7 @@ section.cs{padding:6px 20px 16px}
 .cs-box ul{margin:4px 0;padding-left:16px}.cs-box li{margin:2px 0}
 .cs-box .eq{margin:4px 0;overflow:visible}
 .cs-wide{grid-column:1/-1}
+.cs-box{min-width:0}
 .cs-two{grid-column:span 2}
 .cs-t{margin:2px 0;font-size:13px}.cs-t td,.cs-t th{padding:3px 6px}
 .cs-n{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
@@ -103,11 +104,21 @@ nav.pages a.cur{border-color:var(--accent);color:var(--accent);font-weight:600}<
 <nav class="pages"><a class="home" href="index.html">← Chapter home</a><a class="cur" href="guide.html" target="ch06-guide">A · Concepts</a><a href="background.html" target="ch06-background">B · Background</a><a href="solutions.html" target="ch06-solutions">Worked solutions</a><a href="check.html" target="_self">Concept check</a><a href="exam.html" target="_self">Exam practice</a></nav>
 <header class="top"><h1 style="border:none;margin:0;padding:0">Physics 12 · Ch 6 · Study Guide · Part A: Concepts</h1></header>
 <p class="intro">Read this before you practise. It opens with the one-page cheatsheet, then what the exam tests most and what every symbol means, gives a clear definition for each concept, and ends by showing how all the concepts fit together.</p>
-<nav class="toc"><b>Contents</b><ul><li class="t1"><a href="#cheatsheet">Cheatsheet (one page, printable)</a></li><li><a href="#focus">Exam focus: what the provincial exam tests most</a></li><li class="t1"><a href="#part-a">Part A · Chapter 6 concepts</a></li><li><a href="#how-to-use">Start here: how to use this guide</a></li><li><a href="#overview">Overview: why each concept exists</a></li><li><a href="#symbols">Symbols and units: what every letter means</a></li><li><a href="#charge">A1. Electric charge and the law of static charges </a></li><li><a href="#conductors">A2. Conductors and insulators </a></li><li><a href="#conservation">A3. Conservation and quantization of charge; Q = Ne </a></li><li><a href="#charging">A4. Three ways to charge an object </a></li><li><a href="#coulomb">A5. Coulomb’s law </a></li><li><a href="#field">A6. Electric field </a></li><li><a href="#pe">A7. Electric potential energy between point charges </a></li><li><a href="#potential">A8. Electric potential (voltage) </a></li><li><a href="#uniform">A9. Uniform electric fields and parallel plates </a></li><li><a href="#connections">A10. How the concepts connect: the questions that make it click</a></li><li><a href="#summary">A11. Common mistakes</a></li></ul></nav>
+<nav class="toc"><b>Contents</b><ul><li class="t1"><a href="#cheatsheet">Cheatsheet (one page, printable)</a></li><li><a href="#focus">Exam focus: what the provincial exam tests most</a></li><li class="t1"><a href="#part-a">Part A · Chapter 6 concepts</a></li><li><a href="#how-to-use">Start here: how to use this guide</a></li><li><a href="#overview">Overview: why each concept exists</a></li><li><a href="#symbols">Symbols and units: what every letter means</a></li><li><a href="#charge">A1. Electric charge and the law of static charges </a></li><li><a href="#conductors">A2. Conductors and insulators </a></li><li><a href="#conservation">A3. Conservation and quantization of charge; Q = Ne </a></li><li><a href="#charging">A4. Three ways to charge an object </a></li><li><a href="#coulomb">A5. Coulomb’s law </a></li><li><a href="#field">A6. Electric field </a></li><li><a href="#pe">A7. Electric potential energy between point charges </a></li><li><a href="#potential">A8. Electric potential (voltage) </a></li><li><a href="#uniform">A9. Uniform electric fields and parallel plates </a></li><li><a href="#connections">A10. How the concepts connect: the questions that make it click</a></li><li><a href="#summary">A11. Energy formulas and common mistakes</a></li></ul></nav>
 
 <section id="cheatsheet" class="cs">
 <div class="cs-head"><h2>Cheatsheet · Ch 6 Electrostatics</h2><button type="button" class="cs-print" onclick="printCheat()">Print cheatsheet</button></div>
 <div class="cs-grid">
+
+<div class="cs-box cs-wide"><h3>The core formulas</h3>
+<table class="cs-t cs-which">
+<tr><th></th><th>Point charges</th><th>Parallel plates</th></tr>
+<tr><td><b>Field</b> E<br><small>vector</small></td><td><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></td></tr>
+<tr><td><b>Force</b> F<br><small>vector</small></td><td><math displaystyle="true" class="il"><mi>F</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mi>q</mi><mi>E</mi></math></td><td><math displaystyle="true" class="il"><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></math></td></tr>
+<tr><td><b>Potential</b> V<br><small>scalar</small></td><td><math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mi>E</mi><mi>x</mi></math></td></tr>
+<tr><td><b>Energy</b> E<sub>p</sub><br><small>scalar</small></td><td><math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mi>q</mi><mi>V</mi></math></td><td><math displaystyle="true" class="il"><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math></td></tr>
+</table>
+<p class="cs-n"><b>Units:</b> N/C · N · V (= J/C) · J. <b>Memory key:</b> field and potential belong to the place (source Q only); × q gives force and energy. Vectors use d², scalars use d.</p></div>
 
 <div class="cs-box"><h3>Constants</h3>
 <table class="cs-t">
@@ -115,89 +126,78 @@ nav.pages a.cur{border-color:var(--accent);color:var(--accent);font-weight:600}<
 <tr><td><math displaystyle="true" class="il"><mi>e</mi></math></td><td><math displaystyle="true" class="il"><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math> C</td></tr>
 <tr><td><math displaystyle="true" class="il"><msub><mi>m</mi><mi>e</mi></msub></math></td><td><math displaystyle="true" class="il"><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></math> kg</td></tr>
 <tr><td><math displaystyle="true" class="il"><msub><mi>m</mi><mi>p</mi></msub></math></td><td><math displaystyle="true" class="il"><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></math> kg</td></tr>
-<tr><td>1 C</td><td><math displaystyle="true" class="il"><mn>6.24</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>18</mn></mrow></msup><mspace width="0.2em"/><mi>e</mi></math></td></tr>
-<tr><td>μ, n, c, m</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td></tr>
-</table>
-<p class="cs-n">Convert μC → C and cm → m <b>before</b> using k.</p></div>
+<tr><td>1 C</td><td><math displaystyle="true" class="il"><mn>6.24</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>18</mn></mrow></msup></math> electrons</td></tr>
+<tr><td>1 eV</td><td><math displaystyle="true" class="il"><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math> J</td></tr>
+<tr><td>μ · n</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math> · <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math></td></tr>
+</table></div>
 
-<div class="cs-box"><h3>6.1 Charge</h3>
+<div class="cs-box"><h3>1 · Charge</h3>
 <ul>
-<li>Only <b>electrons</b> move. Lost e⁻ → <b>+</b>; gained e⁻ → <b>−</b>.</li>
-<li>Opposites attract, likes repel; charged attracts <b>neutral</b> (polarization).</li>
-<li>Conductors: e⁻ loosely bound. Insulators: tightly bound.</li>
-<li>Charge is <b>conserved</b> and <b>quantized</b>: <math displaystyle="true" class="il"><mi>Q</mi><mo>=</mo><mi>N</mi><mi>e</mi></math> (N = number of extra or missing electrons).</li>
-<li><b>Friction</b>: tighter-holding material → −. <b>Conduction</b>: same sign. <b>Induction</b> (ground, remove ground, then rod): opposite sign.</li>
-<li>Only <b>repulsion</b> proves an unknown sign.</li>
+<li>Only <b>electrons</b> move: lose → +, gain → −.</li>
+<li><math displaystyle="true" class="il"><mi>Q</mi><mo>=</mo><mi>N</mi><mi>e</mi></math>: quantized. Total Q: conserved.</li>
+<li>Likes repel, opposites attract.</li>
+<li>Charged attracts neutral (polarization).</li>
+<li>Only <b>repulsion</b> proves a sign.</li>
+<li>Friction: tighter grip → −.</li>
+<li>Conduction: <b>same</b> sign. Induction: <b>opposite</b>.</li>
+<li>Conductor: charge spreads. Insulator: stays.</li>
 </ul></div>
 
-<div class="cs-box"><h3>6.2 Coulomb’s law</h3>
-<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></div>
+<div class="cs-box"><h3>2 · Force and field (vectors)</h3>
 <ul>
-<li>Force between two <b>point</b> charges. Use magnitudes; direction from attract/repel.</li>
-<li>Q×2 → 2F; both Q×2 → 4F; d×2 → F/4; d×3 → F/9; d×½ → 4F.</li>
-<li>Several charges: add forces as <b>vectors</b> (components, Pythagoras, <math displaystyle="true" class="il"><msup><mi>tan</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>).</li>
-<li>Orbit: <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>v</mi></mrow></mfrac></math>.</li>
+<li><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>q</mi></mrow></mfrac></math>: any field. <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math>: point charge only.</li>
+<li>E: away from +, toward −.</li>
+<li>Force on a − charge: opposite E.</li>
+<li>Add as vectors (components).</li>
+<li>Midpoint: opposites add; likes cancel.</li>
+<li>Lines: + → −, never cross, dense = strong.</li>
+<li>d × 2 → F, E ÷ 4. Q × 2 → F × 2.</li>
+<li>F on each charge: equal and opposite.</li>
 </ul></div>
 
-<div class="cs-box"><h3>6.3 Electric field</h3>
-<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>q</mi></mrow></mfrac><mspace width="2em"/><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"/><mo>(</mo><mtext>point</mtext><mo>)</mo></math></div>
+<div class="cs-box"><h3>3 · Energy and potential (scalars)</h3>
 <ul>
-<li><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>q</mi></mrow></mfrac></math> works for <b>any</b> field (point or uniform); <math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math> is the field of <b>one point charge only</b>.</li>
-<li>E points <b>away from +</b>, <b>toward −</b>. Force on a − charge is opposite E.</li>
-<li><math displaystyle="true" class="il"><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></math>, <math displaystyle="true" class="il"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math>.</li>
-<li>Midpoint: opposite charges → fields <b>add</b>; like charges → <b>subtract</b>.</li>
-<li><math displaystyle="true" class="il"><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mfrac><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow></mfrac><msup><mo>)</mo><mn>2</mn></msup></math></li>
-<li>Field lines: + → −, never cross, denser = stronger.</li>
+<li>Keep signs, just add. No angles.</li>
+<li>Zero at infinity. <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>&lt;</mo><mn>0</mn></math>: bound.</li>
+<li><math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub></math>: any field.</li>
+<li>+ charge → lower V. − charge → higher V.</li>
+<li>V = 0 does not mean E = 0.</li>
+<li>Many charges: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> for every pair.</li>
+<li>d × 2 → V, E<sub>p</sub> ÷ 2.</li>
 </ul></div>
 
-<div class="cs-box" id="energy-formulas"><h3>6.4 Energy &amp; potential</h3>
-<div class="eq"><math display="block"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac><mspace width="2em"/><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mspace width="2em"/><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math></div>
+<div class="cs-box"><h3>4 · Parallel plates</h3>
 <ul>
-<li><math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math>: energy of a <b>pair</b> of point charges; <math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math>: potential of a point charge.</li>
-<li><b>Scalars</b>: keep signs, just add (no angles). Distance is <b>d</b>, not d². <math displaystyle="true" class="il"><msub><mi>E</mi><mi>k</mi></msub></math> is never negative.</li>
-<li><math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>&lt;</mo><mn>0</mn></math>: bound (opposites). <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>&gt;</mo><mn>0</mn></math>: like charges. Zero of <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> and V is at <b>infinity</b>.</li>
-<li>Charge at a point: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mi>V</mi></math> (keep the sign of q).</li>
-<li>Any field: <math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mfrac><mrow><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>q</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>q</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub></math>.</li>
-<li>Conservation: <math displaystyle="true" class="il"><msub><mi>E</mi><mrow><mi>k</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>k</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub></math>, so <math displaystyle="true" class="il"><mo>Δ</mo><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mo>−</mo><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math>.</li>
-<li>From rest: <math displaystyle="true" class="il"><mo>|</mo><mi>q</mi><mo>|</mo><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math>, <math displaystyle="true" class="il"><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mo>|</mo><mi>q</mi><mo>|</mo><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></math> (magnitudes; direction from push/pull). Proton through 1000 V: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>16</mn></mrow></msup></math> J, <math displaystyle="true" class="il"><mi>v</mi><mo>≈</mo><mn>4.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup></math> m/s.</li>
-<li>Several charges: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> = sum over every <b>pair</b>; V = sum of <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math>.</li>
+<li>Uniform E, + plate → − plate.</li>
+<li><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math>: plates only. 1 V/m = 1 N/C.</li>
+<li><math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mi>E</mi><mi>x</mi></math>, x from the 0 V plate.</li>
+<li><math displaystyle="true" class="il"><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mi>E</mi><mspace width="0.2em"/><mo>Δ</mo><mi>d</mi></math> (Δd along E).</li>
+<li>Move ∥ plates: W = 0.</li>
+<li>Enter sideways: parabola.</li>
+<li>After the plates: straight line.</li>
+<li>Hovering drop: <math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>.</li>
 </ul></div>
 
-<div class="cs-box"><h3>6.5 Parallel plates</h3>
-<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mspace width="2em"/><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>E</mi><mi>d</mi></math></div>
+<div class="cs-box"><h3>5 · Motion and energy</h3>
 <ul>
-<li>Uniform E, from + plate to − plate. <b><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math> does not apply.</b></li>
-<li>1 V/m = 1 N/C.</li>
-<li><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math> is for the uniform field between plates <b>only</b>. Accelerating from rest: see 6.4.</li>
-<li>Move ⟂ plates: <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>q</mi><mi>E</mi><mi>d</mi><mo>&#x27;</mo></math>. Move ∥ plates: <b>W = 0</b>.</li>
-<li>Potential between plates: <math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mi>E</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mi>x</mi></math> (<math displaystyle="true" class="il"><mi>x</mi></math> from the 0 V plate); <math displaystyle="true" class="il"><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>E</mi><mspace width="0.2em"/><mo>Δ</mo><mi>d</mi></math> along the field; <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mi>E</mi><mi>x</mi></math>, <math displaystyle="true" class="il"><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mi>E</mi><mspace width="0.2em"/><mo>Δ</mo><mi>d</mi></math>.</li>
-<li>Electron vs proton, same field: same <math displaystyle="true" class="il"><mo>|</mo><mi>F</mi><mo>|</mo><mo>=</mo><mi>e</mi><mi>E</mi></math>, opposite directions; <math displaystyle="true" class="il"><msub><mi>a</mi><mi>e</mi></msub><mo>/</mo><msub><mi>a</mi><mi>p</mi></msub><mo>=</mo><msub><mi>m</mi><mi>p</mi></msub><mo>/</mo><msub><mi>m</mi><mi>e</mi></msub><mo>=</mo><mn>1836</mn></math>; same <math displaystyle="true" class="il"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mi>e</mi><mo>Δ</mo><mi>V</mi></math> across the gap; <math displaystyle="true" class="il"><msub><mi>v</mi><mi>e</mi></msub><mo>/</mo><msub><mi>v</mi><mi>p</mi></msub><mo>≈</mo><msqrt><mrow><mn>1836</mn></mrow></msqrt><mo>≈</mo><mn>43</mn></math>.</li>
-<li>Balanced drop: <math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>.</li>
+<li><math displaystyle="true" class="il"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math></li>
+<li><math displaystyle="true" class="il"><msub><mi>E</mi><mrow><mi>k</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>k</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub></math></li>
+<li>From rest: <math displaystyle="true" class="il"><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math>, <math displaystyle="true" class="il"><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>q</mi><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></math></li>
+<li>Same charge → same E<sub>k</sub>. Electron ≈ 43 × faster than proton.</li>
+<li>Orbit: <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></math></li>
+<li>Gravity twin: mgh ↔ qEd, gh ↔ V.</li>
 </ul></div>
 
-<div class="cs-box cs-two"><h3>Which formula?</h3>
-<table class="cs-t cs-which">
-<tr><th>Asked for</th><th>Point charges</th><th>Parallel plates</th><th>Type</th></tr>
-<tr><td>Force</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>q</mi><mi>E</mi></math></td><td>vector</td></tr>
-<tr><td>Field</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td>vector</td></tr>
-<tr><td>Potential energy / work</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>q</mi><mo>Δ</mo><mi>V</mi></math>, <math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mi>d</mi></math></td><td>scalar</td></tr>
-<tr><td>Potential (voltage)</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>E</mi><mi>d</mi></math></td><td>scalar</td></tr>
-<tr><td>Speed / acceleration</td><td colspan="2"><math displaystyle="true" class="il"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math>; <math displaystyle="true" class="il"><mspace width="0.25em"/><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math></td><td>—</td></tr>
-</table>
-<p class="cs-n">Pattern: “per charge” drops one Q (F → E, <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> → V). Force/field use d², energy/potential use d.</p></div>
-
-<div class="cs-box"><h3>Gravity vs electric</h3>
-<table class="cs-t">
-<tr><th></th><th>Gravity</th><th>Electric</th></tr>
-<tr><td>PE, uniform field</td><td><math displaystyle="true" class="il"><mi>m</mi><mi>g</mi><mi>h</mi></math></td><td><math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mi>d</mi></math> (plates)</td></tr>
-<tr><td>PE, general</td><td><math displaystyle="true" class="il"><mo>−</mo><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><mrow><mi>r</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math></td></tr>
-<tr><td>“Per unit” potential</td><td><math displaystyle="true" class="il"><mi>g</mi><mi>h</mi></math> (per kg)</td><td>V (per coulomb)</td></tr>
-<tr><td>Conservation from rest</td><td><math displaystyle="true" class="il"><mi>m</mi><mi>g</mi><mi>h</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math></td><td><math displaystyle="true" class="il"><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math></td></tr>
-</table>
-<p class="cs-n">The BC data sheet gives <math displaystyle="true" class="il"><msub><mi>E</mi><mi>k</mi></msub></math>, <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math> and <math displaystyle="true" class="il"><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>q</mi></mrow></mfrac></math>. <math displaystyle="true" class="il"><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math> comes from energy conservation and is not printed.</p></div>
+<div class="cs-box cs-wide"><h3>Top traps</h3>
+<ol class="cs-traps">
+<li>Convert μC → C and cm → m <b>first</b>.</li>
+<li>d² for F and E; plain d for V and E<sub>p</sub>.</li>
+<li>No <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math> between plates.</li>
+<li>Keep the sign of q in qV and qΔV (electron: q = −e).</li>
+<li>Only the ΔV actually crossed counts.</li>
+</ol></div>
 
 </div></section>
-
 <section id="focus"><h2>Exam focus: what the provincial exam tests most</h2><p>How many of the 34 selected provincial exam questions use each concept (a question can use more than one). Study the top rows first. ★ = key concept.</p><table class="focus"><tr><th>Concept</th><th>Questions</th></tr><tr><td><a href="#pe">K5 · E<sub>p</sub> and V are scalars</a> ★</td><td><span class="bar" style="width:132px"></span>11</td></tr><tr><td><a href="#field">K3 · Meaning & direction of electric field</a> ★</td><td><span class="bar" style="width:120px"></span>10</td></tr><tr><td><a href="#field-superposition">K4 · Vector addition (forces / fields)</a> ★</td><td><span class="bar" style="width:108px"></span>9</td></tr><tr><td><a href="#potential">K6 · Work, potential energy & potential difference</a> ★</td><td><span class="bar" style="width:96px"></span>8</td></tr><tr><td><a href="#uniform">K7 · Uniform field between parallel plates</a> ★</td><td><span class="bar" style="width:72px"></span>6</td></tr><tr><td><a href="#plate-motion">K8 · Accelerating charged particles</a> ★</td><td><span class="bar" style="width:72px"></span>6</td></tr><tr><td><a href="#coulomb-scaling">K2 · Coulomb's law scaling</a> ★</td><td><span class="bar" style="width:48px"></span>4</td></tr></table><p class="small">Not on the list: K1 (charging methods) is tested by the concept check and the worksheet, not by these exam questions.</p></section>
 <h1 id="part-a">Part A · Chapter 6 concepts</h1>
 <section id="how-to-use">
@@ -702,8 +702,36 @@ An <b>equipotential</b> is a line or surface where V is the same everywhere; mov
 </section>
 
 <section id="summary">
-<h2>A11. Common mistakes</h2>
-<p>Every formula, with when to use it, the constants and the energy summary, is in the <a href="#cheatsheet">cheatsheet</a> at the top of this page.</p>
+<h2>A11. Energy formulas and common mistakes</h2>
+<p>All formulas in short form are in the <a href="#cheatsheet">cheatsheet</a> at the top of this page. This section spells out the energy formulas and lists the mistakes to avoid.</p>
+<h3 id="energy-formulas">Energy formulas at a glance</h3>
+<p><b>The two energies</b></p>
+<ul>
+<li>Kinetic energy: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math> (scalar, never negative).</li>
+<li>Potential energy of two point charges: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math> (keep the signs; zero at infinite separation).</li>
+<li>Potential energy of a charge at a point: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mi>V</mi></math> (keep the sign of q).</li>
+<li>Between parallel plates: <math displaystyle="true" class="il"><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mi>E</mi><mspace width="0.2em"/><mo>Δ</mo><mi>d</mi></math> (Δd measured along the field).</li>
+</ul>
+<p><b>How energy changes</b></p>
+<ul>
+<li>Work done = change in potential energy: <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub></math>.</li>
+<li>Conservation (only electric forces doing work): <math displaystyle="true" class="il"><msub><mi>E</mi><mrow><mi>k</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>k</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub></math>, so <math displaystyle="true" class="il"><mo>Δ</mo><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mo>−</mo><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math>.</li>
+</ul>
+<p><b>Accelerating from rest (used most)</b></p>
+<ul>
+<li><math displaystyle="true" class="il"><mo>|</mo><mi>q</mi><mo>|</mo><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math>, so <math displaystyle="true" class="il"><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mo>|</mo><mi>q</mi><mo>|</mo><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></math>.</li>
+<li>Use magnitudes here; decide the direction of motion from which charges push and pull.</li>
+<li><b>Example:</b> a proton from rest through 1000 V: E<sub>k</sub> = (1.60×10⁻¹⁹)(1000) = 1.6×10⁻¹⁶ J; v = √(2 × 1.6×10⁻¹⁶ / 1.67×10⁻²⁷) ≈ 4.4×10⁵ m/s.</li>
+</ul>
+<p><b>Compared with gravity</b></p>
+<table>
+<tr><th></th><th>Gravity</th><th>Electric</th></tr>
+<tr><td>PE, uniform field</td><td>mgh</td><td>qEd (plates)</td></tr>
+<tr><td>PE, general</td><td>−GMm/r</td><td>kQ₁Q₂/d</td></tr>
+<tr><td>“Per unit” potential</td><td>gh (per kg)</td><td>V (per coulomb)</td></tr>
+<tr><td>Conservation from rest</td><td>mgh = ½mv²</td><td>qΔV = ½mv²</td></tr>
+</table>
+<p class="small">The BC data sheet gives E<sub>k</sub>, E<sub>p</sub> = kQ₁Q₂/d, V = kQ/d and ΔV = ΔE<sub>p</sub>/q. qΔV = ½mv² is built from energy conservation and is not printed.</p>
 <div class="warn"><b>Common mistakes</b>
 <ol>
 <li>Not converting μC, nC, cm, mm to SI units.</li>
