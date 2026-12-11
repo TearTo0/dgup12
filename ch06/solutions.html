@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="p12-sw" content="../sw.js"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icon-180.png">
-<title>Physics 12 · Ch 6 · Cheatsheet & Worked Solutions</title><style>
+<title>Physics 12 · Ch 6 · Worked Solutions</title><style>
 :root{--ink:#1f2430;--muted:#5d6675;--accent:#2557c7;--bg:#f6f5f2;--card:#fff;--line:#e3e1db}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -94,89 +94,10 @@ table.map td{font-size:15px;background:#fcfcfa}
 #connections h4{font-size:15.5px;margin:20px 0 6px;color:var(--accent)}
 nav.pages a.cur{border-color:var(--accent);color:var(--accent);font-weight:600}</style></head>
 <body><div class="wrap">
-<nav class="pages"><a class="home" href="index.html">← Chapter home</a><a href="guide.html" target="ch06-guide">A · Concepts</a><a href="background.html" target="ch06-background">B · Background</a><a class="cur" href="solutions.html" target="ch06-solutions">Cheatsheet & solutions</a><a href="check.html" target="_self">Concept check</a><a href="exam.html" target="_self">Exam practice</a></nav>
-<header class="top"><h1 style="border:none;margin:0;padding:0">Physics 12 · Ch 6 · Cheatsheet & Worked Solutions</h1></header>
-<p class="intro">The one-page printable cheatsheet, then a worked solution for every handout question. Try each question yourself first.</p>
-<nav class="toc"><b>Contents</b><ul><li class="t1"><a href="#cheatsheet">Cheatsheet (one page, printable)</a></li><li class="t1"><a href="#part-c">Part C · Worked solutions</a></li></ul></nav>
-
-<section id="cheatsheet" class="cs">
-<div class="cs-head"><h2>Cheatsheet · Ch 6 Electrostatics</h2><button type="button" class="cs-print" onclick="printCheat()">Print cheatsheet</button></div>
-<div class="cs-grid">
-
-<div class="cs-box"><h3>Constants</h3>
-<table class="cs-t">
-<tr><td><math displaystyle="true" class="il"><mi>k</mi></math></td><td><math displaystyle="true" class="il"><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></math> N·m²/C²</td></tr>
-<tr><td><math displaystyle="true" class="il"><mi>e</mi></math></td><td><math displaystyle="true" class="il"><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math> C</td></tr>
-<tr><td><math displaystyle="true" class="il"><msub><mi>m</mi><mi>e</mi></msub></math></td><td><math displaystyle="true" class="il"><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></math> kg</td></tr>
-<tr><td><math displaystyle="true" class="il"><msub><mi>m</mi><mi>p</mi></msub></math></td><td><math displaystyle="true" class="il"><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></math> kg</td></tr>
-<tr><td>1 C</td><td><math displaystyle="true" class="il"><mn>6.24</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>18</mn></mrow></msup><mspace width="0.2em"/><mi>e</mi></math></td></tr>
-<tr><td>μ, n, c, m</td><td><math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></math>, <math displaystyle="true" class="il"><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td></tr>
-</table>
-<p class="cs-n">Convert μC → C and cm → m <b>before</b> using k.</p></div>
-
-<div class="cs-box"><h3>6.1 Charge</h3>
-<ul>
-<li>Only <b>electrons</b> move. Lost e⁻ → <b>+</b>; gained e⁻ → <b>−</b>.</li>
-<li>Opposites attract, likes repel; charged attracts <b>neutral</b> (polarization).</li>
-<li>Conductors: e⁻ loosely bound. Insulators: tightly bound.</li>
-<li>Charge is <b>conserved</b> and <b>quantized</b>: <math displaystyle="true" class="il"><mi>Q</mi><mo>=</mo><mi>N</mi><mi>e</mi></math>.</li>
-<li><b>Friction</b>: tighter-holding material → −. <b>Conduction</b>: same sign. <b>Induction</b> (ground, remove ground, then rod): opposite sign.</li>
-<li>Only <b>repulsion</b> proves an unknown sign.</li>
-</ul></div>
-
-<div class="cs-box"><h3>6.2 Coulomb’s law</h3>
-<div class="eq"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></div>
-<ul>
-<li>Use magnitudes; direction from attract/repel.</li>
-<li>Q×2 → 2F; both Q×2 → 4F; d×2 → F/4; d×3 → F/9; d×½ → 4F.</li>
-<li>Several charges: add forces as <b>vectors</b> (components, Pythagoras, <math displaystyle="true" class="il"><msup><mi>tan</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>).</li>
-<li>Orbit: <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>e</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>v</mi></mrow></mfrac></math>.</li>
-</ul></div>
-
-<div class="cs-box"><h3>6.3 Electric field</h3>
-<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>q</mi></mrow></mfrac><mspace width="2em"/><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.25em"/><mo>(</mo><mtext>point</mtext><mo>)</mo></math></div>
-<ul>
-<li>E points <b>away from +</b>, <b>toward −</b>. Force on a − charge is opposite E.</li>
-<li><math displaystyle="true" class="il"><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></math>, <math displaystyle="true" class="il"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math>.</li>
-<li>Midpoint: opposite charges → fields <b>add</b>; like charges → <b>subtract</b>.</li>
-<li><math displaystyle="true" class="il"><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mfrac><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow></mfrac><msup><mo>)</mo><mn>2</mn></msup></math></li>
-<li>Field lines: + → −, never cross, denser = stronger.</li>
-</ul></div>
-
-<div class="cs-box"><h3>6.4 Energy &amp; potential</h3>
-<div class="eq"><math display="block"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac><mspace width="2em"/><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></div>
-<ul>
-<li><b>Scalars</b>: keep signs, just add (no angles). Distance is <b>d</b>, not d².</li>
-<li><math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>&lt;</mo><mn>0</mn></math>: bound (opposites). <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>&gt;</mo><mn>0</mn></math>: like charges.</li>
-<li><math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mfrac><mrow><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>q</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>q</mi></mrow></mfrac></math>, <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math>.</li>
-<li>Several charges: <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> = sum over every <b>pair</b>; V = sum of <math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math>.</li>
-<li>Zero of <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> and V is at <b>infinity</b>.</li>
-</ul></div>
-
-<div class="cs-box"><h3>6.5 Parallel plates</h3>
-<div class="eq"><math display="block"><mi>E</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mspace width="2em"/><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>E</mi><mi>d</mi></math></div>
-<ul>
-<li>Uniform E, from + plate to − plate. <b><math displaystyle="true" class="il"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math> does not apply.</b></li>
-<li>1 V/m = 1 N/C.</li>
-<li>Accelerated from rest: <math displaystyle="true" class="il"><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math> → <math displaystyle="true" class="il"><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>q</mi><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt></math>.</li>
-<li>Move ⟂ plates: <math displaystyle="true" class="il"><mi>W</mi><mo>=</mo><mi>q</mi><mi>E</mi><mi>d</mi><mo>&#x27;</mo></math>. Move ∥ plates: <b>W = 0</b>.</li>
-<li>Potential between plates: <math displaystyle="true" class="il"><mi>V</mi><mo>=</mo><mi>E</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mi>x</mi></math> (<math displaystyle="true" class="il"><mi>x</mi></math> from the 0 V plate); <math displaystyle="true" class="il"><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>E</mi><mspace width="0.2em"/><mo>Δ</mo><mi>d</mi></math> along the field; <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mi>E</mi><mi>x</mi></math>.</li>
-<li>Electron vs proton, same field: same <math displaystyle="true" class="il"><mo>|</mo><mi>F</mi><mo>|</mo><mo>=</mo><mi>e</mi><mi>E</mi></math>, opposite directions; <math displaystyle="true" class="il"><msub><mi>a</mi><mi>e</mi></msub><mo>/</mo><msub><mi>a</mi><mi>p</mi></msub><mo>=</mo><msub><mi>m</mi><mi>p</mi></msub><mo>/</mo><msub><mi>m</mi><mi>e</mi></msub><mo>=</mo><mn>1836</mn></math>; same <math displaystyle="true" class="il"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mi>e</mi><mo>Δ</mo><mi>V</mi></math> across the gap; <math displaystyle="true" class="il"><msub><mi>v</mi><mi>e</mi></msub><mo>/</mo><msub><mi>v</mi><mi>p</mi></msub><mo>≈</mo><msqrt><mrow><mn>1836</mn></mrow></msqrt><mo>≈</mo><mn>43</mn></math>.</li>
-<li>Balanced drop: <math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>.</li>
-</ul></div>
-
-<div class="cs-box cs-wide"><h3>Which formula?</h3>
-<table class="cs-t cs-which">
-<tr><th>Asked for</th><th>Point charges</th><th>Parallel plates</th><th>Type</th></tr>
-<tr><td>Force</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>q</mi><mi>E</mi></math></td><td>vector</td></tr>
-<tr><td>Field</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mfrac><mrow><mo>Δ</mo><mi>V</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td>vector</td></tr>
-<tr><td>Potential energy / work</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mn>1</mn></msub><msub><mi>Q</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>q</mi><mo>Δ</mo><mi>V</mi></math>, <math displaystyle="true" class="il"><mi>q</mi><mi>E</mi><mi>d</mi></math></td><td>scalar</td></tr>
-<tr><td>Potential (voltage)</td><td><math displaystyle="true" class="il"><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math></td><td><math displaystyle="true" class="il"><mi>E</mi><mi>d</mi></math></td><td>scalar</td></tr>
-<tr><td>Speed / acceleration</td><td colspan="2"><math displaystyle="true" class="il"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>E</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math>; <math displaystyle="true" class="il"><mspace width="0.25em"/><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math></td><td>—</td></tr>
-</table>
-<p class="cs-n">Pattern: “per charge” drops one Q (F → E, <math displaystyle="true" class="il"><msub><mi>E</mi><mi>p</mi></msub></math> → V). Force/field use d², energy/potential use d.</p></div>
-
-</div></section>
+<nav class="pages"><a class="home" href="index.html">← Chapter home</a><a href="guide.html" target="ch06-guide">A · Concepts</a><a href="background.html" target="ch06-background">B · Background</a><a class="cur" href="solutions.html" target="ch06-solutions">Worked solutions</a><a href="check.html" target="_self">Concept check</a><a href="exam.html" target="_self">Exam practice</a></nav>
+<header class="top"><h1 style="border:none;margin:0;padding:0">Physics 12 · Ch 6 · Worked Solutions</h1></header>
+<p class="intro">A worked solution for every handout question. Try each question yourself first. The cheatsheet is at the top of Part A.</p>
+<nav class="toc"><b>Contents</b><ul><li class="t1"><a href="#part-c">Part C · Worked solutions</a></li></ul></nav>
 
 <h1 id="part-c">Part C · Worked solutions</h1>
 <p class="lead">Try the question first. Each solution names the idea it uses, so if a step is unclear, follow the link back to Part A (concepts) or Part B (background). Constants: <math displaystyle="true" class="il"><mi>k</mi><mo>=</mo><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></math>, <math displaystyle="true" class="il"><mi>e</mi><mo>=</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math> C, <math displaystyle="true" class="il"><msub><mi>m</mi><mi>e</mi></msub><mo>=</mo><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></math> kg, <math displaystyle="true" class="il"><msub><mi>m</mi><mi>p</mi></msub><mo>=</mo><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></math> kg.</p>
@@ -389,4 +310,4 @@ nav.pages a.cur{border-color:var(--accent);color:var(--accent);font-weight:600}<
 <div class="eq"><math display="block"><msub><mi>a</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><mi>e</mi><mi>E</mi></mrow><mrow><msub><mi>m</mi><mi>e</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>16</mn></mrow></msup><mspace width="0.2em"/><msup><mtext>m/s</mtext><mn>2</mn></msup><mspace width="2em"/><msub><mi>a</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>5</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>27</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>9.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>12</mn></mrow></msup><mspace width="0.2em"/><msup><mtext>m/s</mtext><mn>2</mn></msup></math></div>
 <p>Same force, but the electron is 1836× lighter, so its acceleration is 1836× greater.</p></div>
 
-</div><script>function printCheat(){document.body.classList.add("print-cs");window.print();}window.addEventListener("afterprint",()=>document.body.classList.remove("print-cs"));</script><script>window.name='ch06-solutions';</script><script src="../assets/app.js"></script><script>P12.touch()</script><a class="back" href="#" onclick="window.scrollTo(0,0);return false">↑ Top</a></body></html>
+</div><script>window.name='ch06-solutions';</script><script src="../assets/app.js"></script><script>P12.touch()</script><a class="back" href="#" onclick="window.scrollTo(0,0);return false">↑ Top</a></body></html>
