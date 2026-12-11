@@ -50,16 +50,22 @@ section.cs{padding:6px 20px 16px}
 .cs-box ul{margin:4px 0;padding-left:16px}.cs-box li{margin:2px 0}
 .cs-box .eq{margin:4px 0;overflow:visible}
 .cs-wide{grid-column:1/-1}
+.cs-two{grid-column:span 2}
 .cs-t{margin:2px 0;font-size:13px}.cs-t td,.cs-t th{padding:3px 6px}
 .cs-n{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 @media (max-width:760px){.cs-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.cs-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.cs-grid{grid-template-columns:1fr}.cs-two{grid-column:1/-1}}
 @media print{
   body.print-cs .wrap>*:not(#cheatsheet){display:none!important}
   body.print-cs section.cs{border:none;padding:0;margin:0;break-inside:auto}
   body.print-cs .cs-head h2{margin:0 0 4px}
-  body.print-cs .cs-box{font-size:11px;padding:5px 8px;break-inside:avoid}
-  body.print-cs .cs-grid{gap:6px;grid-template-columns:repeat(3,1fr)}
+  body.print-cs .cs-box{font-size:9.5px;line-height:1.3;padding:4px 7px;break-inside:avoid}
+  body.print-cs .cs-box h3{font-size:11px;margin:0 0 2px}
+  body.print-cs .cs-grid{gap:4px;grid-template-columns:repeat(3,1fr)}
+  body.print-cs .wrap{padding:0}
+  body.print-cs .cs-t{font-size:9.5px}body.print-cs .cs-t td,body.print-cs .cs-t th{padding:1px 4px}
+  body.print-cs .cs-n{font-size:9px}
+  body.print-cs .cs-box li{margin:0}
   body.print-cs .cs-wide{grid-column:1/-1}
   .eq{overflow:visible}
   .cs-print{display:none}
